@@ -722,7 +722,6 @@ details p{color:var(--muted);margin-top:10px}
   fetch('/api/pages').then(function(r){if(!r.ok)throw new Error('no api');return r.json()}).then(function(list){
     if(!list||!list.length)return;
     pages=list.map(function(p){return {src:p.url,name:p.file_name}});idx=Math.max(0,Math.min(list.length-1,savedPage()));render();
-    msg.textContent=pages.length+' saved page'+(pages.length>1?'s':'')+' loaded from the database.';
   }).catch(function(){});
   render();
 })();
