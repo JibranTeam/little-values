@@ -599,7 +599,7 @@ details p{color:var(--muted);margin-top:10px}
       <div class="badges"><span class="hot">Ages 3+</span><span>30 Values</span><span>30 Activities</span><span>Printable PDF</span></div>
       <div class="coverwrap" id="book">
       <img class="coverimg" src="cover.webp" alt="Cover of Little Values, Big Impact: woodland animals gathered around a bear reading a book titled Be Kind" width="760" height="950" decoding="async" fetchpriority="high">
-        <a class="buyseal" href="https://mylittlevalues.gumroad.com/l/ctidp" target="_blank" rel="noopener" aria-label="Best price, buy now"><img src="best-price-seal.png" alt="Best Price seal" width="1254" height="1254" style="width:100%;height:100%;display:block"></a>
+        <a class="buyseal" href="https://mylittlevalues.gumroad.com/l/ctidp" target="_blank" rel="noopener" aria-label="Best price, buy now"><img src="best-price-seal.webp" alt="Best Price seal" width="1254" height="1254" style="width:100%;height:100%;display:block"></a>
       </div>
       <p class="brand">My Little Values Journey</p>
       <p class="tag">30 Days of Growing Good Character</p>
@@ -932,20 +932,7 @@ details p{color:var(--muted);margin-top:10px}
   window.addEventListener('scroll',function(){ if(t) return; t=setTimeout(function(){ t=null; save(); },150); },{passive:true});
   window.addEventListener('beforeunload',save);
   document.addEventListener('click',function(e){ if(e.target.closest('a[href]')) save(); });
-  // Restore instantly, right now (this script runs at end of body, before first paint),
-  // so the page opens directly on the section you left, never flashing the hero first.
-  (function restore(){
-    var nav=null; try{ nav=performance.getEntriesByType('navigation')[0]; }catch(e){}
-    var wantFlag=false;
-    try{ wantFlag = sessionStorage.getItem('lv-restore')==='1'; if(wantFlag) sessionStorage.removeItem('lv-restore'); }catch(e){}
-    // Restore on back/forward/reload, or when the Back-to-blog link asked for the exact spot.
-    if(!wantFlag && (!nav || (nav.type!=='back_forward' && nav.type!=='reload'))) return;
-    if(location.hash) return;
-    var y=null; try{ y=parseInt(sessionStorage.getItem(KEY),10); }catch(e){}
-    if(y===null || isNaN(y) || y<=0) return;
-    var _root=document.documentElement, _prev=_root.style.scrollBehavior;
-    _root.style.scrollBehavior='auto'; window.scrollTo(0, y); _root.style.scrollBehavior=_prev;
-  })();
+  // Always open at top: scroll restore removed 2026-12-26
 })();
 </script>
 <script>
