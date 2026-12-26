@@ -8,7 +8,7 @@
 .cleanhero .badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:22px}
 .cleanhero .badges span{background:#eef3ea;border:1px solid #d8e4d2;color:#3c5238;border-radius:999px;padding:5px 14px;font-size:.85rem;font-weight:600}
 .cleanhero .badges span.hot{background:#dff2e2;border-color:#bfe3c8;color:#1e6b34}
-.cleanhero .coverimg{width:100%;max-width:520px;border-radius:18px;box-shadow:0 18px 44px #23331f33;display:block;margin:0 auto}
+.cleanhero .coverimg{width:100%;max-width:520px;height:auto;border-radius:18px;box-shadow:0 18px 44px #23331f33;display:block;margin:0 auto;transform:perspective(900px) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));transition:transform .25s ease-out}
 .cleanhero .brand{font-size:1.45rem;font-weight:800;color:#23331F;margin:24px 0 2px}
 .cleanhero .tag{color:#5b6a58;margin:0 0 8px}
 .cleanhero .price2{font-size:1.5rem;font-weight:800;color:#1e6b34;margin:6px 0 10px}
@@ -455,7 +455,7 @@ details p{color:var(--muted);margin-top:10px}
       <p class="sub">Help Little Hearts Grow Into Good People.</p>
       <p class="desc">A 30-day character-building workbook filled with simple activities that help children practise kindness, patience, honesty, respect and more.</p>
       <div class="badges"><span class="hot">Ages 3+</span><span>30 Values</span><span>30 Activities</span><span>Printable PDF</span></div>
-      <img class="coverimg" src="cover.webp" alt="Cover of Little Values, Big Impact: woodland animals gathered around a bear reading a book titled Be Kind" width="760" height="950" decoding="async" fetchpriority="high">
+      <img class="coverimg" id="book" src="cover.webp" alt="Cover of Little Values, Big Impact: woodland animals gathered around a bear reading a book titled Be Kind" width="760" height="950" decoding="async" fetchpriority="high">
       <p class="brand">My Little Values Journey</p>
       <p class="tag">30 Days of Growing Good Character</p>
       <p class="price2">$9.99</p>
@@ -638,12 +638,14 @@ details p{color:var(--muted);margin-top:10px}
       put('ff','','--x:'+rnd(2,96).toFixed(1)+'vw;--y:'+rnd(12,92).toFixed(1)+'vh;--dur:'+rnd(6,12).toFixed(1)+'s;--tw:'+rnd(2,5).toFixed(1)+'s;--delay:-'+rnd(0,8).toFixed(1)+'s');
     }
     /* cover tilt */
-    var book=document.getElementById('book'),hero=book.closest('.hero');
+    var book=document.getElementById('book'),hero=book?book.closest('.cleanhero'):null;
+    if(book&&hero){
     hero.addEventListener('pointermove',function(e){
       var r=book.getBoundingClientRect(),x=(e.clientX-(r.left+r.width/2))/r.width,y=(e.clientY-(r.top+r.height/2))/r.height;
       book.style.setProperty('--ry',(x*14).toFixed(1)+'deg');book.style.setProperty('--rx',(-y*10).toFixed(1)+'deg');
     });
     hero.addEventListener('pointerleave',function(){book.style.setProperty('--ry','0deg');book.style.setProperty('--rx','0deg')});
+    }
     /* scroll reveal (transform only, content stays visible) */
     if('IntersectionObserver' in window){
       var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('shown');io.unobserve(e.target)}})},{threshold:.12});
