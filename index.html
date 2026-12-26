@@ -8,7 +8,7 @@
 .cleanhero .badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:22px}
 .cleanhero .badges span{background:#eef3ea;border:1px solid #d8e4d2;color:#3c5238;border-radius:999px;padding:5px 14px;font-size:.85rem;font-weight:600}
 .cleanhero .badges span.hot{background:#dff2e2;border-color:#bfe3c8;color:#1e6b34}
-.cleanhero .coverimg{width:100%;max-width:520px;height:auto;border-radius:18px;box-shadow:0 18px 44px #23331f33;display:block;margin:0 auto;transform:perspective(900px) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));transition:transform .25s ease-out}
+.cleanhero .coverimg{width:100%;max-width:520px;height:auto;border-radius:18px;box-shadow:0 18px 44px #23331f33;display:block;margin:0 auto}
 .cleanhero .brand{font-size:1.45rem;font-weight:800;color:#23331F;margin:24px 0 2px}
 .cleanhero .tag{color:#5b6a58;margin:0 0 8px}
 .cleanhero .price2{font-size:1.5rem;font-weight:800;color:#1e6b34;margin:6px 0 10px}
@@ -40,6 +40,87 @@
 .gheart{flex:0 0 20px;height:18px;margin-right:12px;background:var(--leaf);
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 21C-3 11 3 1 9 1c2 0 3 1 3 3 0-2 1-3 3-3 6 0 12 10-3 20z'/%3E%3C/svg%3E") center/contain no-repeat;
   mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 21C-3 11 3 1 9 1c2 0 3 1 3 3 0-2 1-3 3-3 6 0 12 10-3 20z'/%3E%3C/svg%3E") center/contain no-repeat}
+
+.coverwrap{position:relative;max-width:520px;margin:0 auto;transform:perspective(900px) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));transition:transform .25s ease-out}
+.coverwrap .coverimg{max-width:100%}
+.coverwrap .pricetag{top:14px;right:14px}
+
+/* Clear price badge + below price alignment */
+.coverwrap .pricetag{top:16px;right:16px;background:#FFB703;color:#23331F;border:3px solid #fff;border-radius:16px;padding:12px 18px;transform:rotate(4deg);box-shadow:0 10px 24px #23331f55;z-index:5}
+.coverwrap .pricetag b{font-size:1.9rem;font-weight:900;letter-spacing:.01em;line-height:1}
+.cleanhero .price2{display:block;font-size:1.7rem;font-weight:900;color:#1e6b34;line-height:1.35;margin:10px auto 12px;padding:2px 0;overflow:visible}
+.cleanhero{overflow:visible}
+
+/* Price block clear of clipping */
+.cleanhero{padding-bottom:26px}
+.cleanhero .brand{line-height:1.35;margin-top:26px}
+.cleanhero .tag{line-height:1.45;margin-bottom:4px}
+.cleanhero .price2{position:relative;z-index:6;display:inline-block;background:#e9f6ec;border:2px solid #bfe3c8;border-radius:14px;padding:8px 26px 10px;line-height:1.45;margin:8px auto 14px}
+.cleanhero .dl{display:block;width:fit-content;margin:0 auto 16px}
+
+/* Plain price, moved down clear of tagline */
+.cleanhero .price2{display:block;background:none;border:none;border-radius:0;padding:6px 0;font-size:1.7rem;font-weight:900;color:#1e6b34;line-height:1.6;margin:22px auto 14px}
+
+/* Buy Now seal badge */
+.buyseal{position:absolute;top:14px;right:14px;width:118px;height:118px;z-index:6;display:block;filter:drop-shadow(0 10px 18px #23331f66);transition:transform .2s}
+.buyseal:hover{transform:scale(1.06) rotate(-3deg)}
+.buyseal svg{width:100%;height:100%;display:block}
+@media(max-width:560px){.buyseal{width:92px;height:92px;top:10px;right:10px}}
+
+/* Best Price hanging tag badge */
+.buyseal{top:34px;right:14px;width:124px;height:150px}
+@media(max-width:560px){.buyseal{width:100px;height:122px;top:28px;right:10px}}
+
+/* Badge aligned on cover top-right corner */
+.buyseal{top:-30px;right:-24px;transform:rotate(8deg)}
+.buyseal:hover{transform:scale(1.06) rotate(4deg)}
+@media(max-width:560px){.buyseal{top:-22px;right:-10px}}
+
+/* Badge smaller, premium size */
+.buyseal{width:106px;height:128px;top:-24px;right:-18px}
+@media(max-width:560px){.buyseal{width:88px;height:106px;top:-18px;right:-8px}}
+
+/* Gold laurel badge square ratio */
+.buyseal{width:112px;height:112px;top:-20px;right:-16px}
+@media(max-width:560px){.buyseal{width:92px;height:92px;top:-16px;right:-8px}}
+
+/* Badge above cover and page layers */
+.cleanhero{position:relative;z-index:3}
+.coverwrap{z-index:10}
+.buyseal{z-index:30 !important}
+
+/* Badge straight, no hover animation */
+.buyseal{transform:none !important;transition:none !important}
+.buyseal:hover{transform:none !important}
+
+/* Compact hero so brand price block shows in one go */
+.cleanhero{padding-top:22px}
+.cleanhero .badges{margin-bottom:14px}
+.coverwrap{max-width:452px}
+.cleanhero .brand{margin-top:14px}
+.cleanhero .tag{margin-bottom:2px}
+.cleanhero .price2{margin:6px auto 8px;padding:2px 0}
+.cleanhero .dl{margin-bottom:10px}
+
+/* Top content up, clear of badge */
+.cleanhero{padding-top:14px}
+.cleanhero h1{margin:6px 0 4px}
+.cleanhero .sub{margin-bottom:6px}
+.cleanhero .desc{margin-bottom:10px}
+.cleanhero .badges{margin-bottom:34px}
+
+/* Larger cover fills first view */
+.coverwrap{max-width:560px}
+.cleanhero .coverimg{max-width:560px}
+.cleanhero .badges{margin-bottom:26px}
+
+/* Price fully visible with digital download */
+.coverwrap{max-width:512px}
+.cleanhero .coverimg{max-width:512px}
+.cleanhero .brand{margin-top:12px;line-height:1.3}
+.cleanhero .tag{line-height:1.4}
+.cleanhero .price2{line-height:1.5;margin:4px auto 6px;padding:4px 0}
+.cleanhero .dl{margin-bottom:8px}
 </style>
 <title>My Little Values Journey | 30 Virtues for Kind, Confident Kids</title>
 <meta name="description" content="My Little Values Journey is a digital children's book with 30 virtues — kindness, courage, honesty and more — for bedtime reading, classrooms and family conversations. Preview the first pages free.">
@@ -467,12 +548,15 @@ details p{color:var(--muted);margin-top:10px}
 
   <section class="page" id="top">
     <div class="cleanhero">
-      <div class="eyebrow">My Little Values</div>
+      <span class="ribbon"><span>My Little Values</span></span>
       <h1>Little Steps. Big Values.</h1>
       <p class="sub">Help Little Hearts Grow Into Good People.</p>
       <p class="desc">A 30-day character-building workbook filled with simple activities that help children practise kindness, patience, honesty, respect and more.</p>
       <div class="badges"><span class="hot">Ages 3+</span><span>30 Values</span><span>30 Activities</span><span>Printable PDF</span></div>
-      <img class="coverimg" id="book" src="cover.webp" alt="Cover of Little Values, Big Impact: woodland animals gathered around a bear reading a book titled Be Kind" width="760" height="950" decoding="async" fetchpriority="high">
+      <div class="coverwrap" id="book">
+      <img class="coverimg" src="cover.webp" alt="Cover of Little Values, Big Impact: woodland animals gathered around a bear reading a book titled Be Kind" width="760" height="950" decoding="async" fetchpriority="high">
+        <a class="buyseal" href="https://mylittlevalues.gumroad.com/l/ctidp" target="_blank" rel="noopener" aria-label="Best price, buy now"><img src="best-price-seal.png" alt="Best Price seal" width="1254" height="1254" style="width:100%;height:100%;display:block"></a>
+      </div>
       <p class="brand">My Little Values Journey</p>
       <p class="tag">30 Days of Growing Good Character</p>
       <p class="price2">$9.99</p>
