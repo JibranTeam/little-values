@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://little-values-tau.vercel.app/sitemap.xml
+Sitemap: https://mylittlevalues.vercel.app/sitemap.xml
