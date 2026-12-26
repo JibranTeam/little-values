@@ -279,12 +279,6 @@ a{color:inherit}
 .thumb .tnum{display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-weight:900;color:var(--forest);background:#F7EDCF}
 .ctrl{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:16px auto 0;flex-wrap:wrap;max-width:460px}
 .count{font-weight:800;font-variant-numeric:tabular-nums}
-.drop{display:none;margin:22px auto 0;max-width:620px;border:2px dashed var(--leaf);border-radius:18px;padding:20px;text-align:center;background:#ffffff30}
-.drop.admin{display:block}
-.drop.over{background:#ffffff66}
-.drop h3{font-size:1.15rem}
-.drop p{color:var(--muted);margin:6px 0 12px;font-size:.94rem}
-.drop input{position:absolute;opacity:0;width:1px;height:1px}
 .msg{margin-top:10px;font-weight:800;min-height:1.4em;color:var(--forest)}
 
 /* blog */
@@ -502,14 +496,6 @@ details p{color:var(--muted);margin-top:10px}
       </div>
       <div class="thumbs" id="thumbs" aria-label="Loaded pages"></div>
     </div>
-    <div class="drop" id="drop">
-      <h3>Upload book pages</h3>
-      <p>Drop page images (JPG, PNG, WebP) or a PDF. Up to 10 pages load, watermarked as a My Little Values Journey preview. Images show in file-name order — add more any time and they join the pages already loaded.</p>
-      <input type="file" id="pagesFile" accept="image/*,application/pdf" multiple>
-      <label class="btn sm" for="pagesFile" id="pickBtn" tabindex="0">Choose files</label>
-      <button class="btn sm line" id="resetBtn" type="button" style="margin-left:8px">Use sample pages</button>
-      <div class="msg" id="msg" role="status"></div>
-    </div>
   </section>
 
   <section class="page vine" id="categories">
@@ -638,7 +624,7 @@ details p{color:var(--muted);margin-top:10px}
     /* scroll reveal (transform only, content stays visible) */
     if('IntersectionObserver' in window){
       var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('shown');io.unobserve(e.target)}})},{threshold:.12});
-      document.querySelectorAll('.hd,.about>*,.who article,.post,.card,.faq details,.sign,.reader,.drop').forEach(function(el,i){
+      document.querySelectorAll('.hd,.about>*,.who article,.post,.card,.faq details,.sign,.reader').forEach(function(el,i){
         if(el.getBoundingClientRect().top<innerHeight)return;
         el.classList.add('rv');io.observe(el);
       });
@@ -649,7 +635,7 @@ details p{color:var(--muted);margin-top:10px}
   var grid=document.getElementById('virtueGrid');
   vs.forEach(function(v){var d=document.createElement('div');d.className='v';d.innerHTML='<b>'+v+'</b>';grid.appendChild(d)});
 
-  var spreadEl=document.getElementById('spread'),countEl=document.getElementById('count'),msg=document.getElementById('msg');
+  var spreadEl=document.getElementById('spread'),countEl=document.getElementById('count');
   function sample(n,bg,shape){
     return '<svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="400" fill="'+bg+'"/>'+shape+
     '<text x="150" y="368" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="15" fill="#23331F">Sample page '+n+'</text></svg>';
@@ -710,82 +696,6 @@ details p{color:var(--muted);margin-top:10px}
     if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);
   });
 
-  function loadScript(src){return new Promise(function(res,rej){var s=document.createElement('script');s.src=src;s.onload=res;
-    s.onerror=function(){rej(new Error('PDF reader did not load. Upload page images instead.'))};document.head.appendChild(s)})}
-  var pdfReady=null;
-  function ensurePdf(){
-    if(!pdfReady)pdfReady=loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js').then(function(){
-      pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';});
-    return pdfReady;
-  }
-  function natural(a,b){return a.name.localeCompare(b.name,undefined,{numeric:true})}
-  async function loadPdf(file,limit){
-    msg.textContent='Loading PDF reader…';await ensurePdf();
-    var pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise,out=[];
-    var total=Math.min(pdf.numPages,limit||pdf.numPages);
-    for(var i=1;i<=total;i++){
-      msg.textContent='Reading PDF page '+i+' of '+pdf.numPages+'…';
-      var pg=await pdf.getPage(i),vp=pg.getViewport({scale:1.4}),c=document.createElement('canvas');
-      c.width=vp.width;c.height=vp.height;
-      await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
-      var th=document.createElement('canvas'),tw=96;th.width=tw;th.height=Math.max(1,Math.round(c.height*tw/c.width));
-      th.getContext('2d').drawImage(c,0,0,th.width,th.height);
-      out.push({canvas:c,thumb:th.toDataURL('image/jpeg',.6)});
-    }
-    return out;
-  }
-  var MAXP=10,custom=false;
-  function savePageToDb(file){
-    function post(name,mime,b64){
-      return fetch('/api/pages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fileName:name,mimeType:mime,dataBase64:b64})}).then(function(x){return x.ok}).catch(function(){return false});
-    }
-    if(file.size<=1500000){
-      return new Promise(function(res){
-        var r=new FileReader();
-        r.onload=function(){post(file.name,file.type,r.result.split(',')[1]).then(res)};
-        r.onerror=function(){res(false)};
-        r.readAsDataURL(file);
-      });
-    }
-    return new Promise(function(res){
-      var url=URL.createObjectURL(file),im=new Image();
-      im.onload=function(){
-        URL.revokeObjectURL(url);
-        var scale=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight));
-        var c=document.createElement('canvas');
-        c.width=Math.max(1,Math.round(im.naturalWidth*scale));c.height=Math.max(1,Math.round(im.naturalHeight*scale));
-        c.getContext('2d').drawImage(im,0,0,c.width,c.height);
-        post(file.name,'image/jpeg',c.toDataURL('image/jpeg',.82).split(',')[1]).then(res);
-      };
-      im.onerror=function(){URL.revokeObjectURL(url);res(false)};
-      im.src=url;
-    });
-  }
-  async function handle(list){
-    var files=Array.from(list);if(!files.length)return;
-    var room=MAXP-(custom?pages.length:0);
-    if(room<=0){msg.textContent='Preview is full — 10 pages already loaded. Use "Use sample pages" to start over.';return}
-    var pdfs=files.filter(function(f){return f.type==='application/pdf'||/\.pdf$/i.test(f.name)});
-    var imgs=files.filter(function(f){return f.type.indexOf('image/')===0}).sort(natural),out=[];
-    try{
-      if(pdfs.length){out=out.concat(await loadPdf(pdfs[0],room))}
-      var newFiles=[];
-      imgs.slice(0,Math.max(0,room-out.length)).forEach(function(f){var u=URL.createObjectURL(f);urls.push(u);out.push({src:u,name:f.name});newFiles.push(f)});
-      if(!out.length)throw new Error('No images or PDF found in that selection.');
-      if(custom){pages=pages.concat(out)}else{pages=out;idx=0}
-      custom=true;render();
-      msg.textContent=out.length+' page'+(out.length>1?'s':'')+' added — '+pages.length+' of '+MAXP+' in the preview, watermarked. Use Back and Next, or tap a thumbnail, to flip.';
-      if(newFiles.length){Promise.all(newFiles.map(savePageToDb)).then(function(rs){var ok=rs.filter(Boolean).length;msg.textContent+=' '+(ok===newFiles.length?'Saved to the database.':'Saved '+ok+' of '+newFiles.length+' to the database — the rest are in this browser only.')})}
-    }catch(err){msg.textContent=err.message||'Could not read those files.'}
-  }
-  var pick=document.getElementById('pagesFile'),drop=document.getElementById('drop');
-  if(new URLSearchParams(location.search).get('admin')==='1'){drop.classList.add('admin')}
-  pick.addEventListener('change',function(){handle(pick.files);pick.value=''});
-  document.getElementById('pickBtn').addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick.click()}});
-  ['dragenter','dragover'].forEach(function(t){drop.addEventListener(t,function(e){e.preventDefault();drop.classList.add('over')})});
-  ['dragleave','drop'].forEach(function(t){drop.addEventListener(t,function(e){e.preventDefault();drop.classList.remove('over')})});
-  drop.addEventListener('drop',function(e){handle(e.dataTransfer.files)});
-  document.getElementById('resetBtn').onclick=function(){urls.forEach(function(u){URL.revokeObjectURL(u)});urls=[];custom=false;pages=samples.slice();idx=0;render();msg.textContent='Sample pages restored.'};
   var tx=null;
   spreadEl.addEventListener('touchstart',function(e){tx=e.changedTouches[0].clientX},{passive:true});
   spreadEl.addEventListener('touchend',function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>40)go(dx<0?1:-1)},{passive:true});
@@ -811,7 +721,7 @@ details p{color:var(--muted);margin-top:10px}
   });
   fetch('/api/pages').then(function(r){if(!r.ok)throw new Error('no api');return r.json()}).then(function(list){
     if(!list||!list.length)return;
-    pages=list.map(function(p){return {src:p.url,name:p.file_name}});custom=true;idx=Math.max(0,Math.min(list.length-1,savedPage()));render();
+    pages=list.map(function(p){return {src:p.url,name:p.file_name}});idx=Math.max(0,Math.min(list.length-1,savedPage()));render();
     msg.textContent=pages.length+' saved page'+(pages.length>1?'s':'')+' loaded from the database.';
   }).catch(function(){});
   render();
