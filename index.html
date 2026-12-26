@@ -472,7 +472,7 @@ details p{color:var(--muted);margin-top:10px}
     <div class="hd">
       <span class="ribbon"><span>Free preview</span></span>
       <h2>Turn a few pages</h2>
-      <p class="lead">See the artwork and words before you buy. Flip through a few pages right in your browser. Every preview page carries a Kindling Tales watermark.</p>
+      <p class="lead">See the artwork and words before you buy. Flip through a few pages right in your browser. Every preview page carries a My Little Values Journey watermark.</p>
     </div>
     <div class="reader">
       <div class="spread" id="spread" aria-live="polite"></div>
@@ -485,7 +485,7 @@ details p{color:var(--muted);margin-top:10px}
     </div>
     <div class="drop" id="drop">
       <h3>Upload book pages</h3>
-      <p>Drop page images (JPG, PNG, WebP) or a PDF. Up to 10 pages load, watermarked as a Kindling Tales preview. Images show in file-name order — add more any time and they join the pages already loaded.</p>
+      <p>Drop page images (JPG, PNG, WebP) or a PDF. Up to 10 pages load, watermarked as a My Little Values Journey preview. Images show in file-name order — add more any time and they join the pages already loaded.</p>
       <input type="file" id="pagesFile" accept="image/*,application/pdf" multiple>
       <label class="btn sm" for="pagesFile" id="pickBtn" tabindex="0">Choose files</label>
       <button class="btn sm line" id="resetBtn" type="button" style="margin-left:8px">Use sample pages</button>
@@ -539,7 +539,7 @@ details p{color:var(--muted);margin-top:10px}
       <div class="card">
         <figure class="coverbuy"><img src="cover.webp" alt="Cover of Little Values, Big Impact: woodland animals gathered around a bear reading a book titled Be Kind" width="760" height="950" loading="lazy" decoding="async"></figure>
         <div class="row"><b>Little Values, Big Impact</b><span class="price" id="price">$9.99</span></div>
-        <small>Digital edition · by Kindling Tales</small>
+        <small>Digital edition · by My Little Values Journey</small>
         <a class="btn" id="buyBtn" href="#buy">Buy now</a>
         <form class="news" id="news">
           <label for="email" style="position:absolute;left:-9999px">Email address</label>
@@ -643,7 +643,7 @@ details p{color:var(--muted);margin-top:10px}
     else if(p.canvas){setOrientation(p.canvas.width,p.canvas.height);d.appendChild(p.canvas)}
     else{d.innerHTML=p.html;setOrientation(3,4)}
     var w=document.createElement('div');w.className='wm';w.setAttribute('aria-hidden','true');
-    w.innerHTML='<span>Kindling Tales<br><i>Preview</i></span>';d.appendChild(w);
+    w.innerHTML='<span>My Little Values Journey<br><i>Preview</i></span>';d.appendChild(w);
     return d;
   }
   function render(){
