@@ -1,13 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://mylittlevalues.vercel.app/</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://mylittlevalues.vercel.app/blog-kindness-bedtime-stories.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://mylittlevalues.vercel.app/blog-character-education-activities.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://mylittlevalues.vercel.app/blog-weekly-virtue-habit.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://mylittlevalues.vercel.app/blog-talking-about-honesty.html</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://mylittlevalues.vercel.app/blog-teaching-courage.html</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://mylittlevalues.vercel.app/blog-gratitude-habits.html</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://mylittlevalues.vercel.app/privacy.html</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://mylittlevalues.vercel.app/terms.html</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://mylittlevalues.vercel.app/30-day-values-workbook-for-kids.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://mylittlevalues.vercel.app/blog-kindness-bedtime-stories</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://mylittlevalues.vercel.app/blog-character-education-activities</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://mylittlevalues.vercel.app/blog-weekly-virtue-habit</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://mylittlevalues.vercel.app/blog-talking-about-honesty</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://mylittlevalues.vercel.app/blog-teaching-courage</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://mylittlevalues.vercel.app/blog-gratitude-habits</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://mylittlevalues.vercel.app/privacy</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://mylittlevalues.vercel.app/terms</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://mylittlevalues.vercel.app/30-day-values-workbook-for-kids</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://mylittlevalues.vercel.app/character-building-activities</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mylittlevalues.vercel.app/kindness-activities-for-kids</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mylittlevalues.vercel.app/social-emotional-learning</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mylittlevalues.vercel.app/kids-printable-workbooks</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mylittlevalues.vercel.app/gratitude-activities-for-kids</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
 </urlset>
