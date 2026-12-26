@@ -122,24 +122,28 @@
 .cleanhero .price2{line-height:1.5;margin:4px auto 6px;padding:4px 0}
 .cleanhero .dl{margin-bottom:8px}
 
-/* Wide hero banner */
-.coverwrap{max-width:780px}
-.cleanhero .coverimg{max-width:780px}
+/* Whole hero visible in one go */
+.cleanhero{padding-top:12px;padding-bottom:14px}
+.cleanhero h1{margin:6px 0 4px}
+.cleanhero .sub{margin-bottom:4px}
+.cleanhero .desc{margin-bottom:8px}
+.cleanhero .badges{margin-bottom:16px}
+.coverwrap{max-width:348px}
+.cleanhero .coverimg{max-width:348px}
+.buyseal{width:92px;height:92px;top:-14px;right:-12px}
+.cleanhero .brand{margin-top:10px;line-height:1.25}
+.cleanhero .tag{line-height:1.35;margin-bottom:0}
+.cleanhero .price2{line-height:1.4;margin:2px auto 4px;padding:2px 0}
+.cleanhero .dl{margin-bottom:6px}
+.cleanhero .get{margin:2px 0 4px}
 
-/* First screen ends at Explore the free preview first */
-.coverwrap{max-width:836px}
-.cleanhero .coverimg{max-width:836px}
-.cleanhero .brand{margin-top:16px}
-.cleanhero .get{margin:6px 0 8px}
+/* Cover larger, Explore link at bottom of first screen */
+.coverwrap{max-width:428px}
+.cleanhero .coverimg{max-width:428px}
+.buyseal{width:104px;height:104px}
 
-/* Hero fills screen to Explore link */
-.cleanhero{max-width:980px;padding-bottom:44px}
-.coverwrap{max-width:920px}
-.cleanhero .coverimg{max-width:920px}
-
-/* Hero fills first screen exactly */
-@media(min-width:761px){.cleanhero{min-height:calc(100vh - 132px);display:flex;flex-direction:column;align-items:center;justify-content:flex-start}}
-.cleanhero .prevlink{margin-bottom:6px}
+.coverwrap{max-width:456px}
+.cleanhero .coverimg{max-width:456px}
 
 /* Virtue Adventure Map game */
 .advmap{max-width:860px;margin:26px auto 8px;text-align:center}
@@ -158,21 +162,11 @@
 .advcta.show{display:block}
 @media(max-width:640px){.advpath{grid-template-columns:repeat(3,1fr)}.stone .rock{width:56px;height:56px}}
 
-/* Bubble Pop Values game */
-.bubwrap{max-width:860px;margin:26px auto 8px;text-align:center}
-.bubprogress{font-weight:800;color:var(--forest);font-size:1.05rem;margin-bottom:6px}
-.bubbar{height:14px;background:#e9f1d8;border:2px solid #cfe0b8;border-radius:999px;overflow:hidden;max-width:520px;margin:0 auto 16px}
-.bubbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#5E9A3F,#F0C94E);border-radius:999px;transition:width .35s}
-.bubarena{position:relative;height:480px;border-radius:24px;overflow:hidden;background:linear-gradient(180deg,#dff3ff,#eaf7e2 70%,#d8efc4);border:3px solid #bfe3c8;box-shadow:inset 0 -30px 50px #5e9a3f22}
-.bubble{position:absolute;bottom:-130px;border-radius:50%;border:2px solid #ffffffcc;cursor:pointer;font-family:inherit;font-weight:800;color:#17351f;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;line-height:1.15;box-shadow:inset -12px -14px 24px #ffffff55,inset 10px 12px 20px #ffffff88,0 10px 22px #23331f22;animation:rise linear forwards,wob 2.6s ease-in-out infinite alternate}
-.bubble::after{content:"";position:absolute;top:14%;left:18%;width:26%;height:16%;border-radius:50%;background:#ffffffb8;transform:rotate(-24deg)}
-@keyframes rise{to{transform:translateY(-660px)}}
-@keyframes wob{from{margin-left:-7px}to{margin-left:7px}}
-.bubble.pop{animation:pop .28s ease-out forwards}
-@keyframes pop{40%{transform:scale(1.25)}100%{transform:scale(1.7);opacity:0}}
-.bubmsg{min-height:30px;font-weight:800;color:#1e6b34;font-size:1.05rem;margin-top:14px}
-.bubcta{display:none;margin-top:8px}.bubcta.show{display:block}
-@media(max-width:640px){.bubarena{height:420px}}
+/* Limited time offer price */
+.wasprice{color:#8a7a5f;text-decoration:line-through;font-size:1.05rem;font-weight:700;margin-right:8px}
+.offerlabel{display:block;font-size:.8rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#c0392b;margin-bottom:2px}
+
+.launchline{display:block;font-size:.92rem;font-weight:800;color:#c0392b;margin:2px auto 8px}
 </style>
 <title>My Little Values Journey | 30 Virtues for Kind, Confident Kids</title>
 <meta name="description" content="My Little Values Journey is a digital children's book with 30 virtues — kindness, courage, honesty and more — for bedtime reading, classrooms and family conversations. Preview the first pages free.">
@@ -606,12 +600,12 @@ details p{color:var(--muted);margin-top:10px}
       <p class="desc">A 30-day character-building workbook filled with simple activities that help children practise kindness, patience, honesty, respect and more.</p>
       <div class="badges"><span class="hot">Ages 3+</span><span>30 Values</span><span>30 Activities</span><span>Printable PDF</span></div>
       <div class="coverwrap" id="book">
-      <img class="coverimg" src="hero-banner.png" alt="Little Values, Big Impact: 30 virtues inside, woodland animals in the forest" width="1536" height="864" decoding="async" fetchpriority="high">
-        <a class="buyseal" href="https://mylittlevalues.gumroad.com/l/ctidp" target="_blank" rel="noopener" aria-label="Best price, buy now"><img src="best-price-seal.png" alt="Best Price seal" width="1254" height="1254" style="width:100%;height:100%;display:block"></a>
+      <img class="coverimg" src="cover.webp" alt="Cover of Little Values, Big Impact: woodland animals gathered around a bear reading a book titled Be Kind" width="760" height="950" decoding="async" fetchpriority="high">
+        <a class="buyseal" href="https://mylittlevalues.gumroad.com/l/ctidp" target="_blank" rel="noopener" aria-label="Best price, buy now"><img src="best-price-seal.webp" alt="Best Price seal" width="1254" height="1254" style="width:100%;height:100%;display:block"></a>
       </div>
       <p class="brand">My Little Values Journey</p>
       <p class="tag">30 Days of Growing Good Character</p>
-      <p class="price2">$9.99</p>
+      <p class="price2"><span class="offerlabel">Limited offer: first 50 copies</span><span class="wasprice">$4.99</span>$1.99</p>
       <span class="dl">Digital download</span>
       <a class="get" href="https://mylittlevalues.gumroad.com/l/ctidp" target="_blank" rel="noopener">GET YOUR WORKBOOK</a>
       <a class="prevlink" href="#preview">Explore the free preview first</a>
@@ -643,14 +637,14 @@ details p{color:var(--muted);margin-top:10px}
       <span class="ribbon"><span>Inside the book</span></span>
       <h2>Thirty virtues to grow with</h2>
       <svg class="orn" viewBox="0 0 240 24" aria-hidden="true" style="margin-inline:auto"><path d="M4 12H98M142 12H236" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="104" cy="12" r="2.5" fill="currentColor"/><circle cx="136" cy="12" r="2.5" fill="currentColor"/><path d="M120 22C106 13 106 3 112 3c3 0 7 2 8 5 1-3 5-5 8-5 6 0 6 10-8 19z" fill="currentColor"/></svg>
-      <p class="lead">Pop the floating bubbles and collect all 30 values in your jar.</p>
+      <p class="lead">Thirty stepping stones, thirty virtues. Tap each stone, collect every heart, and become a Values Hero.</p>
     </div>
-    <div class="bubwrap">
-      <p class="bubprogress" id="bubProgress">Pop a bubble · 0 of 30 values in your jar</p>
-      <div class="bubbar"><i id="bubBar"></i></div>
-      <div class="bubarena" id="bubArena" aria-label="Bubble pop values game"></div>
-      <p class="bubmsg" id="bubMsg" aria-live="polite"></p>
-      <div class="bubcta" id="bubCta"><a class="get" href="https://mylittlevalues.gumroad.com/l/ctidp" target="_blank" rel="noopener">Collect the real values in the workbook</a></div>
+    <div class="advmap">
+      <p class="advprogress" id="advProgress">Tap a stone to start the adventure · 0 of 30 hearts collected</p>
+      <div class="advbar"><i id="advBar"></i></div>
+      <div class="advpath" id="virtueGrid"></div>
+      <p class="advmsg" id="advMsg" aria-live="polite"></p>
+      <div class="advcta" id="advCta"><a class="get" href="https://mylittlevalues.gumroad.com/l/ctidp" target="_blank" rel="noopener">Complete the real adventure in the workbook</a></div>
     </div>
 
     <div class="signwrap">
@@ -739,8 +733,8 @@ details p{color:var(--muted);margin-top:10px}
         <ul class="tick"><li>30 virtues in one book</li><li>Ages 3+ · 66 pages — 30 virtues and 30 activities</li><li>Plus a 30-Day Tracker, Values Jar &amp; Certificate</li><li>Print at home or use on a tablet</li><li>A gift that grows with the child</li></ul>
       </div>
       <div class="card">
-        <figure class="coverbuy"><img src="hero-banner.png" alt="Little Values, Big Impact: 30 virtues inside, woodland animals in the forest" width="1536" height="864" loading="lazy" decoding="async"></figure>
-        <div class="row"><b>Little Values, Big Impact</b><span class="price" id="price">$9.99</span></div>
+        <figure class="coverbuy"><img src="cover.webp" alt="Cover of Little Values, Big Impact: woodland animals gathered around a bear reading a book titled Be Kind" width="760" height="950" loading="lazy" decoding="async"></figure>
+        <div class="row"><b>Little Values, Big Impact</b><span class="price" id="price"><span class="wasprice">$4.99</span>$1.99</span></div>
         <small>66-page printable PDF · Instant digital download · Print at home or use on a tablet.</small><small>by My Little Values Journey</small>
         <a class="btn" id="buyBtn" href="#buy">Get your workbook</a>
         <form class="news" id="news">
@@ -763,7 +757,7 @@ details p{color:var(--muted);margin-top:10px}
 <script>
 (function(){
   /* EDIT HERE: set your price and checkout link (Gumroad, Stripe, Shopify, Etsy, etc.). Until buyUrl is set, Buy now scrolls back to this card — it does NOT take payment. */
-  var SETTINGS={price:'$9.99',buyUrl:'https://mylittlevalues.gumroad.com/l/ctidp'};
+  var SETTINGS={price:'$1.99',buyUrl:'https://mylittlevalues.gumroad.com/l/ctidp'};
 
   var buy=document.getElementById('buyBtn');
   if(SETTINGS.price){var pr=document.getElementById('price');if(pr)pr.textContent=SETTINGS.price;var pth=document.getElementById('priceTagHero');if(pth)pth.textContent=SETTINGS.price}
@@ -816,28 +810,22 @@ details p{color:var(--muted);margin-top:10px}
   }
 
   var vs=['Patience','Kindness','Perseverance','Be Yourself','Sharing','Helping Others','Hope','Gratitude','Respect','Responsibility','Courage','Learning','Reflection','Love &amp; Empathy','Honesty','Determination','Friendship','Work Smart','Creativity','Forgiveness','Discipline','Curiosity','Teamwork','Self Control','Listening','Good Manners','Caring for Nature','Asking for Help','Problem Solving','Healthy Habits'];
-  var arena=document.getElementById('bubArena');
-  var bubDone=0,bubNext=0,bubProg=document.getElementById('bubProgress'),bubBar=document.getElementById('bubBar'),bubMsg=document.getElementById('bubMsg'),bubCta=document.getElementById('bubCta');
-  var bubColors=['#ffd9e8','#ffe9a8','#c9ecff','#d8f3c5','#e6dcff','#ffdcc4'];
-  function spawnBubble(){
-    if(bubNext>=vs.length||!arena)return;
-    var v=vs[bubNext++];var b=document.createElement('button');b.type='button';b.className='bubble';b.textContent=v.replace('&amp;','&');
-    var size=104+Math.random()*36;b.style.width=size+'px';b.style.height=size+'px';
-    b.style.left=(3+Math.random()*82)+'%';b.style.fontSize=(size>126?'.95rem':'.82rem');
-    b.style.background='radial-gradient(circle at 32% 28%,#ffffffdd,'+bubColors[bubNext%bubColors.length]+' 62%)';
-    b.style.animationDuration=(11+Math.random()*5)+'s,2.6s';
+  var grid=document.getElementById('virtueGrid');
+  var advDone=0,advProg=document.getElementById('advProgress'),advBar=document.getElementById('advBar'),advMsg=document.getElementById('advMsg'),advCta=document.getElementById('advCta');
+  vs.forEach(function(v,i){
+    var b=document.createElement('button');b.type='button';b.className='stone';
+    b.innerHTML='<span class="rock">'+(i+1)+'</span><span class="vname">'+v+'</span>';
     b.addEventListener('click',function(){
-      if(b.classList.contains('pop'))return;b.classList.add('pop');
-      bubDone++;bubProg.textContent=bubDone+' of 30 values in your jar';
-      bubBar.style.width=(bubDone/30*100)+'%';
-      bubMsg.textContent=bubDone===30?'Values Hero! Your jar is full of all 30 values.':'Pop! '+b.textContent+' collected. '+(30-bubDone)+' to go.';
-      if(bubDone===30)bubCta.classList.add('show');
-      setTimeout(function(){b.remove();spawnBubble();},300);
+      if(b.classList.contains('done'))return;
+      b.classList.add('done');b.querySelector('.rock').textContent='\u2764';
+      advDone++;
+      advProg.textContent=advDone+' of 30 hearts collected';
+      advBar.style.width=(advDone/30*100)+'%';
+      advMsg.textContent=advDone===30?'Values Hero! You collected all 30 hearts.':v+' heart collected. '+(30-advDone)+' to go.';
+      if(advDone===30)advCta.classList.add('show');
     });
-    b.addEventListener('animationend',function(e){if(e.animationName==='rise'&&!b.classList.contains('pop')){bubNext--;b.remove();spawnBubble();}});
-    arena.appendChild(b);
-  }
-  for(var bi=0;bi<6;bi++){(function(d){setTimeout(spawnBubble,d);})(bi*900);}
+    grid.appendChild(b);
+  });
 
   var spreadEl=document.getElementById('spread'),countEl=document.getElementById('count');
   function sample(n,bg,shape){
@@ -946,20 +934,7 @@ details p{color:var(--muted);margin-top:10px}
   window.addEventListener('scroll',function(){ if(t) return; t=setTimeout(function(){ t=null; save(); },150); },{passive:true});
   window.addEventListener('beforeunload',save);
   document.addEventListener('click',function(e){ if(e.target.closest('a[href]')) save(); });
-  // Restore instantly, right now (this script runs at end of body, before first paint),
-  // so the page opens directly on the section you left, never flashing the hero first.
-  (function restore(){
-    var nav=null; try{ nav=performance.getEntriesByType('navigation')[0]; }catch(e){}
-    var wantFlag=false;
-    try{ wantFlag = sessionStorage.getItem('lv-restore')==='1'; if(wantFlag) sessionStorage.removeItem('lv-restore'); }catch(e){}
-    // Restore on back/forward/reload, or when the Back-to-blog link asked for the exact spot.
-    if(!wantFlag && (!nav || (nav.type!=='back_forward' && nav.type!=='reload'))) return;
-    if(location.hash) return;
-    var y=null; try{ y=parseInt(sessionStorage.getItem(KEY),10); }catch(e){}
-    if(y===null || isNaN(y) || y<=0) return;
-    var _root=document.documentElement, _prev=_root.style.scrollBehavior;
-    _root.style.scrollBehavior='auto'; window.scrollTo(0, y); _root.style.scrollBehavior=_prev;
-  })();
+  // Always open at top: scroll restore removed 2026-12-26
 })();
 </script>
 <script>
