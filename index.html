@@ -144,6 +144,23 @@
 
 .coverwrap{max-width:456px}
 .cleanhero .coverimg{max-width:456px}
+
+/* Virtue Adventure Map game */
+.advmap{max-width:860px;margin:26px auto 8px;text-align:center}
+.advprogress{font-weight:800;color:var(--forest);font-size:1.05rem;margin-bottom:6px}
+.advbar{height:14px;background:#e9f1d8;border:2px solid #cfe0b8;border-radius:999px;overflow:hidden;max-width:520px;margin:0 auto 20px}
+.advbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#5E9A3F,#F0C94E);border-radius:999px;transition:width .35s}
+.advpath{display:grid;grid-template-columns:repeat(5,1fr);gap:18px 10px}
+.stone{background:none;border:none;cursor:pointer;font-family:inherit;padding:0;display:flex;flex-direction:column;align-items:center;gap:6px}
+.stone .rock{width:64px;height:64px;border-radius:50% 46% 52% 48%;background:radial-gradient(circle at 35% 30%,#f3ead2,#d8c9a3 70%,#b8a67e);border:3px solid #a08c5f;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:1.3rem;color:#6B4423;box-shadow:0 6px 14px #23331f33;transition:transform .18s,background .25s}
+.stone:hover .rock{transform:translateY(-4px) scale(1.06)}
+.stone .vname{font-size:.82rem;font-weight:700;color:var(--ink);line-height:1.2;max-width:110px}
+.stone.done .rock{background:radial-gradient(circle at 35% 30%,#ffe9a8,#F0C94E 65%,#d9a521);border-color:#a87408;color:#5b3a12;transform:scale(1.08)}
+.stone.done .vname{color:#1e6b34}
+.advmsg{min-height:30px;font-weight:800;color:#1e6b34;font-size:1.05rem;margin-top:18px}
+.advcta{display:none;margin-top:8px}
+.advcta.show{display:block}
+@media(max-width:640px){.advpath{grid-template-columns:repeat(3,1fr)}.stone .rock{width:56px;height:56px}}
 </style>
 <title>My Little Values Journey | 30 Virtues for Kind, Confident Kids</title>
 <meta name="description" content="My Little Values Journey is a digital children's book with 30 virtues — kindness, courage, honesty and more — for bedtime reading, classrooms and family conversations. Preview the first pages free.">
@@ -614,9 +631,15 @@ details p{color:var(--muted);margin-top:10px}
       <span class="ribbon"><span>Inside the book</span></span>
       <h2>Thirty virtues to grow with</h2>
       <svg class="orn" viewBox="0 0 240 24" aria-hidden="true" style="margin-inline:auto"><path d="M4 12H98M142 12H236" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="104" cy="12" r="2.5" fill="currentColor"/><circle cx="136" cy="12" r="2.5" fill="currentColor"/><path d="M120 22C106 13 106 3 112 3c3 0 7 2 8 5 1-3 5-5 8-5 6 0 6 10-8 19z" fill="currentColor"/></svg>
-      <p class="lead">Each virtue gets its own moment, so children can learn one idea at a time and come back to their favorites.</p>
+      <p class="lead">Thirty stepping stones, thirty virtues. Tap each stone, collect every heart, and become a Values Hero.</p>
     </div>
-    <div class="virtues" id="virtueGrid"></div>
+    <div class="advmap">
+      <p class="advprogress" id="advProgress">Tap a stone to start the adventure · 0 of 30 hearts collected</p>
+      <div class="advbar"><i id="advBar"></i></div>
+      <div class="advpath" id="virtueGrid"></div>
+      <p class="advmsg" id="advMsg" aria-live="polite"></p>
+      <div class="advcta" id="advCta"><a class="get" href="https://mylittlevalues.gumroad.com/l/ctidp" target="_blank" rel="noopener">Complete the real adventure in the workbook</a></div>
+    </div>
 
     <div class="signwrap">
       <div class="sign"><small>Made for</small><h2>Families, classrooms and homeschoolers</h2></div>
@@ -782,7 +805,21 @@ details p{color:var(--muted);margin-top:10px}
 
   var vs=['Patience','Kindness','Perseverance','Be Yourself','Sharing','Helping Others','Hope','Gratitude','Respect','Responsibility','Courage','Learning','Reflection','Love &amp; Empathy','Honesty','Determination','Friendship','Work Smart','Creativity','Forgiveness','Discipline','Curiosity','Teamwork','Self Control','Listening','Good Manners','Caring for Nature','Asking for Help','Problem Solving','Healthy Habits'];
   var grid=document.getElementById('virtueGrid');
-  vs.forEach(function(v){var d=document.createElement('div');d.className='v';d.innerHTML='<b>'+v+'</b>';grid.appendChild(d)});
+  var advDone=0,advProg=document.getElementById('advProgress'),advBar=document.getElementById('advBar'),advMsg=document.getElementById('advMsg'),advCta=document.getElementById('advCta');
+  vs.forEach(function(v,i){
+    var b=document.createElement('button');b.type='button';b.className='stone';
+    b.innerHTML='<span class="rock">'+(i+1)+'</span><span class="vname">'+v+'</span>';
+    b.addEventListener('click',function(){
+      if(b.classList.contains('done'))return;
+      b.classList.add('done');b.querySelector('.rock').textContent='\u2764';
+      advDone++;
+      advProg.textContent=advDone+' of 30 hearts collected';
+      advBar.style.width=(advDone/30*100)+'%';
+      advMsg.textContent=advDone===30?'Values Hero! You collected all 30 hearts.':v+' heart collected. '+(30-advDone)+' to go.';
+      if(advDone===30)advCta.classList.add('show');
+    });
+    grid.appendChild(b);
+  });
 
   var spreadEl=document.getElementById('spread'),countEl=document.getElementById('count');
   function sample(n,bg,shape){
