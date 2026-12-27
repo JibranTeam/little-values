@@ -1299,4 +1299,43 @@ details p{color:var(--muted);margin-top:10px}
     <p id="exitMsg" style="font-weight:800;color:#1e6b34"></p>
   </div>
 </div>
+
+<div class="pvmodal" id="pvModal" role="dialog" aria-label="Free preview">
+  <div class="pvbox">
+    <button class="pvx" id="pvClose" type="button" aria-label="Close preview">×</button>
+  <section class="page vine" id="preview">
+    <div class="hd">
+      <span class="ribbon"><span>Free preview</span></span>
+      <h2>See inside the workbook</h2>
+      <p class="lead">See the artwork and words before you buy. Flip through a few pages right in your browser. Every preview page carries a My Little Values Journey watermark.</p>
+    </div>
+    <div class="reader">
+      <div class="spread" id="spread" aria-live="polite"></div>
+      <div class="ctrl">
+        <button class="btn sm line" id="prev" type="button" aria-label="Previous page">← Back</button>
+        <span class="count" id="count"></span>
+        <button class="btn sm" id="next" type="button" aria-label="Next page">Next →</button>
+      </div>
+      <div class="thumbs" id="thumbs" aria-label="Loaded pages"></div>
+    </div>
+  </section>
+
+    <p style="text-align:center;margin:14px 0 4px"><a class="get" href="https://mylittlevalues.gumroad.com/l/ctidp" target="_blank" rel="noopener">GET YOUR WORKBOOK $1.99</a></p>
+  </div>
+</div>
+<style>
+.pvmodal{position:fixed;inset:0;background:#101d12d9;z-index:200;display:none;overflow:auto;padding:22px 14px}
+.pvmodal.show{display:block}
+.pvbox{position:relative;max-width:860px;margin:0 auto}
+.pvx{position:absolute;right:10px;top:10px;z-index:5;width:44px;height:44px;border-radius:50%;border:2px solid #d9c9a3;background:#fffdf4;color:#17351f;font-size:26px;font-weight:900;cursor:pointer;line-height:1}
+</style>
+<script>
+(function(){var m=document.getElementById('pvModal');if(!m)return;
+document.querySelectorAll('a[href="/free-preview"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();m.classList.add('show');document.body.style.overflow='hidden'})});
+function close(){m.classList.remove('show');document.body.style.overflow=''}
+document.getElementById('pvClose').onclick=close;
+m.addEventListener('click',function(e){if(e.target===m)close()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+})();
+</script>
 </body></html>
