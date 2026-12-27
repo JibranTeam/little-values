@@ -229,6 +229,25 @@
 .reviewbox .stars{color:#e8a317;font-size:1.5rem;letter-spacing:4px}
 @media(max-width:700px){.faq summary{padding:16px 4px}}
 .foot{position:relative;z-index:20}.flinks a{display:inline-block;padding:8px 6px}
+
+/* Premium hero v2, reference-inspired */
+.announce{background:#7a3b12;color:#fff7e8;text-align:center;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.72rem;padding:9px 14px}
+.herov2{position:relative;border-radius:30px;overflow:hidden;background:linear-gradient(100deg,#17351fee 0%,#17351f99 46%,#17351f22 78%),url(forest-bg-complete.webp) center/cover;min-height:560px;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:20px;padding:clamp(28px,5vw,58px);box-shadow:0 26px 60px #23331f33;margin-top:14px}
+.herov2 .htext{color:#fffdf4;text-align:left}
+.herov2 h1{color:#fffdf4;font-size:clamp(2.4rem,5.4vw,4.3rem);line-height:1.02;margin:14px 0 10px;text-align:left}
+.herov2 .sub{color:#ffe9a8;font-size:clamp(1.15rem,2.4vw,1.5rem);font-weight:800;text-align:left}
+.herov2 .desc{color:#f4ecd8;font-weight:600;line-height:1.6;max-width:520px;text-align:left}
+.herov2 .badges{justify-content:flex-start}
+.herov2 .price2{color:#fffdf4;text-align:left}
+.herov2 .wasprice{color:#ffd9a8}
+.herov2 .get{margin-top:6px}
+.herov2 .prevlink{color:#ffe9a8;display:inline-block;margin-left:16px}
+.herov2 .trustrow{justify-content:flex-start;color:#eaf7e2}
+.herov2 .coverwrap{max-width:360px;justify-self:center;transform:rotate(2deg)}
+.medallions{display:flex;justify-content:center;gap:clamp(18px,5vw,56px);flex-wrap:wrap;margin:34px auto 6px}
+.medal2{text-align:center;text-decoration:none;color:#39543a;font-weight:900;letter-spacing:.08em;text-transform:uppercase;font-size:.78rem}
+.medal2 img{width:118px;height:118px;object-fit:cover;border-radius:50%;border:6px solid #2f5d3a;box-shadow:0 14px 30px #23331f2e;display:block;margin:0 auto 10px}
+@media(max-width:820px){.herov2{grid-template-columns:1fr;min-height:0}.herov2 .coverwrap{max-width:280px}}
 </style>
 <title>My Little Values Journey | 30 Virtues for Kind, Confident Kids</title>
 <meta name="description" content="My Little Values Journey is a digital children's book with 30 virtues — kindness, courage, honesty and more — for bedtime reading, classrooms and family conversations. Preview the first pages free.">
@@ -618,6 +637,7 @@ details p{color:var(--muted);margin-top:10px}
 <div class="fx" id="fx" aria-hidden="true"></div>
 
 <div class="content">
+<div class="announce">30 virtues · 30 activities · Ages 3+ · Instant download</div>
 <header class="top">
   <div class="in">
     <a class="logo" href="#top"><span class="full">My Little Values Journey</span><span class="short">My Little Values</span></a>
@@ -657,7 +677,8 @@ details p{color:var(--muted);margin-top:10px}
 <main class="wrap">
 
   <section class="page" id="top">
-    <div class="cleanhero">
+    <div class="cleanhero herov2">
+      <div class="htext">
       <span class="ribbon"><span>My Little Values</span></span>
       <h1>Little Steps. Big Values.</h1>
       <p class="sub">Help Little Hearts Grow Into Good People.</p>
@@ -674,6 +695,13 @@ details p{color:var(--muted);margin-top:10px}
       <a class="get" href="https://mylittlevalues.gumroad.com/l/ctidp" target="_blank" rel="noopener">GET YOUR WORKBOOK</a>
       <a class="prevlink" href="#preview">Explore the free preview first</a>
       <div class="trustrow"><span>Instant download</span><span>Secure checkout via Gumroad</span><span>Print again for your family</span></div>
+    </div>
+
+    <div class="medallions">
+      <a class="medal2" href="#buy"><img src="cover.webp" alt="Workbook" loading="lazy">Workbook</a>
+      <a class="medal2" href="#virtues"><img src="blog-kindness.webp" alt="Virtues" loading="lazy">Virtues</a>
+      <a class="medal2" href="#preview"><img src="blog-family-habit.webp" alt="Activities" loading="lazy">Activities</a>
+      <a class="medal2" href="#categories"><img src="blog-classroom.webp" alt="Categories" loading="lazy">Categories</a>
     </div>
     <div class="cleanblock">
       <h2>What children will learn</h2>
