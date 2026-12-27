@@ -905,13 +905,13 @@ details p{color:var(--muted);margin-top:10px}
   var vn=document.getElementById('votdName'),vc=document.getElementById('votdChallenge');
   if(vn){vn.textContent=votdName;vc.textContent='Today\u2019s mini challenge: '+(votdChallenges[votdName]||'Practice this virtue today.');}
   /* Sticky buy bar */
-  var sticky=document.getElementById('stickyBuy');
-  if(sticky){var stickyCheck=function(){
+  var sticky=null;
+  var stickyCheck=function(){ if(!sticky)sticky=document.getElementById('stickyBuy'); if(!sticky)return;
       var y=window.scrollY||document.documentElement.scrollTop||document.body.scrollTop||0;
       sticky.classList.toggle('show',y>420);};
     window.addEventListener('scroll',stickyCheck,{passive:true});
     document.addEventListener('scroll',stickyCheck,{passive:true});
-    setInterval(stickyCheck,600);stickyCheck();}
+    setInterval(stickyCheck,600);stickyCheck();
 
   var spreadEl=document.getElementById('spread'),countEl=document.getElementById('count');
   function sample(n,bg,shape){
