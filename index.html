@@ -359,6 +359,22 @@
 #virtues .hd{text-align:center;margin:0 auto 6px;max-width:62ch}
 #virtues .hd .orn{margin-inline:auto}
 #virtues .advmap{max-width:860px;margin:26px auto 8px;text-align:center}
+
+/* Quiz editorial premium */
+.quizwrap{max-width:980px;text-align:left}
+.quizcard{background:none;border:none;border-radius:0;padding:0;box-shadow:none;display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,64px);align-items:start}
+.quizcard h2{font-size:clamp(1.8rem,3.6vw,2.6rem);line-height:1.08;color:#17351f;margin:14px 0 10px}
+.quizq{font-weight:800;color:#39543a;font-size:1.05rem}
+.quizopts{gap:0;margin-top:6px}
+.quizopts button{text-align:left;background:none;border:none;border-bottom:1px solid #d9c9a3;border-radius:0;padding:16px 4px;font-size:1.02rem;display:flex;justify-content:space-between}
+.quizopts button:first-child{border-top:1px solid #d9c9a3}
+.quizopts button:hover{transform:none;color:#1e6b34;padding-left:10px}
+.quizopts button::after{content:"→";color:#a87408}
+.votd{max-width:980px;background:none;color:#17351f;border-radius:0;box-shadow:none;border-top:1px solid #d9c9a3;padding:20px 4px 0;text-align:left;display:flex;gap:18px;align-items:baseline;flex-wrap:wrap}
+.votd small{color:#a87408}
+.votd h3{color:#17351f;font-size:1.5rem;margin:0}
+.votd p{color:#5b4a2f}
+@media(max-width:760px){.quizcard{grid-template-columns:1fr}}
 </style>
 <title>My Little Values Journey | 30 Virtues for Kind, Confident Kids</title>
 <meta name="description" content="My Little Values Journey is a digital children's book with 30 virtues — kindness, courage, honesty and more — for bedtime reading, classrooms and family conversations. Preview the first pages free.">
@@ -830,8 +846,9 @@ details p{color:var(--muted);margin-top:10px}
   <section class="page vine" id="quiz">
     <div class="quizwrap">
       <div class="quizcard">
-        <span class="ribbon"><span>60-second quiz</span></span>
+        <div><span class="ribbon"><span>60-second quiz</span></span>
         <h2>Which virtue does your child need most?</h2>
+        <p style="font-weight:600;color:#5b4a2f;line-height:1.6">Three questions. One honest answer. Start Day 1 with the virtue your child needs first.</p></div>
         <div id="quizBody">
           <p class="quizq" id="quizQ"></p>
           <div class="quizopts" id="quizOpts"></div>
