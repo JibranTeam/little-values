@@ -908,7 +908,8 @@ details p{color:var(--muted);margin-top:10px}
   var sticky=null;
   var stickyCheck=function(){ if(!sticky)sticky=document.getElementById('stickyBuy'); if(!sticky)return;
       var y=window.scrollY||document.documentElement.scrollTop||document.body.scrollTop||0;
-      sticky.classList.toggle('show',y>420);};
+      var nearBottom=(y+window.innerHeight)>=(document.documentElement.scrollHeight-260);
+      sticky.classList.toggle('show',y>420&&!nearBottom);};
     window.addEventListener('scroll',stickyCheck,{passive:true});
     document.addEventListener('scroll',stickyCheck,{passive:true});
     setInterval(stickyCheck,600);stickyCheck();
