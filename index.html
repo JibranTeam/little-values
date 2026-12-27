@@ -213,6 +213,21 @@
 .exitcard h3{font-family:var(--display);font-size:1.7rem;color:#1e6b34;margin:6px 0}
 .exitcard input{font-family:inherit;font-weight:700;padding:14px 16px;border-radius:14px;border:2px solid #cfe0b8;width:100%;box-sizing:border-box;margin:12px 0}
 .exitclose{position:absolute;top:10px;right:14px;background:none;border:none;font-size:1.4rem;cursor:pointer;color:#6B4423}
+
+/* UI/UX round: trust, guarantee, FAQ, rhythm, reviews */
+.trustrow{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin:14px auto 4px;font-weight:800;font-size:.88rem;color:#39543a}
+.trustrow span::before{content:"✓ ";color:#2f8f4e}
+.guarantee{margin:10px auto 0;font-weight:700;font-size:.9rem;color:#6B4423}
+.page{margin-block:clamp(26px,4.5vw,52px)}
+.faq details{border:2px solid #d8e8c8;border-radius:16px;padding:6px 18px;margin:12px 0;background:#ffffff66}
+.faq summary{cursor:pointer;font-weight:900;padding:14px 4px;font-size:1.02rem;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";float:right;font-size:1.3rem;color:#2f8f4e}
+.faq details[open] summary::after{content:"–"}
+.faq details p{padding:0 4px 16px;margin:0;font-weight:600;line-height:1.55}
+.reviewbox{max-width:760px;margin:10px auto;text-align:center;background:linear-gradient(160deg,#fffdf4,#eaf7e2);border:3px solid #bfe3c8;border-radius:26px;padding:30px clamp(18px,4vw,42px)}
+.reviewbox .stars{color:#e8a317;font-size:1.5rem;letter-spacing:4px}
+@media(max-width:700px){.faq summary{padding:16px 4px}}
 </style>
 <title>My Little Values Journey | 30 Virtues for Kind, Confident Kids</title>
 <meta name="description" content="My Little Values Journey is a digital children's book with 30 virtues — kindness, courage, honesty and more — for bedtime reading, classrooms and family conversations. Preview the first pages free.">
@@ -234,6 +249,8 @@
 <meta name="twitter:title" content="My Little Values Journey | 30 Virtues for Kind, Confident Kids">
 <meta name="twitter:description" content="30 timeless virtues for bedtime reading, classrooms and family conversations. Preview the first pages free.">
 <meta name="twitter:image" content="https://mylittlevalues.vercel.app/cover.webp">
+<link rel="preload" as="image" href="cover.webp" fetchpriority="high">
+<link rel="preconnect" href="https://mylittlevalues.gumroad.com">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 21C-3 11 3 1 9 1c2 0 3 1 3 3 0-2 1-3 3-3 6 0 12 10-3 20z' fill='%235E9A3F'/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -655,6 +672,8 @@ details p{color:var(--muted);margin-top:10px}
       <span class="dl">Digital download</span>
       <a class="get" href="https://mylittlevalues.gumroad.com/l/ctidp" target="_blank" rel="noopener">GET YOUR WORKBOOK</a>
       <a class="prevlink" href="#preview">Explore the free preview first</a>
+      <div class="trustrow"><span>Instant download</span><span>Secure checkout via Gumroad</span><span>Print again for your family</span></div>
+      <p class="guarantee">Try Day 1 free first. Not right for your child? Email us within 7 days.</p>
     </div>
     <div class="cleanblock">
       <h2>What children will learn</h2>
@@ -810,7 +829,20 @@ details p{color:var(--muted);margin-top:10px}
       <details><summary>What do I receive?</summary><p>66-page printable PDF · Instant digital download · Print at home or use on a tablet. You can also read it on a phone or computer.</p></details>
       <details><summary>Who is the book for?</summary><p>Parents and families, teachers and classrooms, and homeschooling families with children ages 3+. Read a virtue together, then do the activity page.</p></details>
       <details><summary>Can I see inside first?</summary><p>Yes. Use the free preview above to turn the first pages.</p></details>
+      <details><summary>How do I print it?</summary><p>Download the PDF, print at home on A4 or Letter, or use it on a tablet. Print only the pages you need each day, or the whole workbook at once.</p></details>
+      <details><summary>Can I use it for more than one child?</summary><p>Yes. One purchase covers your family, print again for siblings. For a whole classroom or school, contact us for group options.</p></details>
       <details><summary>Can I use it in a classroom?</summary><p>Yes. The book works well for character education. Contact us at <a href="mailto:thejimmylab@gmail.com">thejimmylab@gmail.com</a> for group options.</p></details>
+    </div>
+  </section>
+
+
+  <section class="page vine" id="reviews">
+    <div class="reviewbox">
+      <span class="ribbon"><span>Parent reviews</span></span>
+      <h2>Be one of the first families</h2>
+      <p class="stars" aria-hidden="true">★★★★★</p>
+      <p style="font-weight:600">This workbook just launched. The first 50 copies are $1.99, and honest parent reviews will appear here as families complete their 30 days.</p>
+      <p><a class="get" href="https://mylittlevalues.gumroad.com/l/ctidp" target="_blank" rel="noopener">Get your launch copy</a></p>
     </div>
   </section>
 
