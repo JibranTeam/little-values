@@ -890,40 +890,23 @@ details p{color:var(--muted);margin-top:10px}
       <figure><img src="blog-family-habit.webp" alt="Activity page" loading="lazy"><figcaption>Activity page</figcaption></figure>
       <figure><img src="blog-classroom.webp" alt="Certificate and tracker" loading="lazy"><figcaption>Tracker + certificate</figcaption></figure>
     </div>
-    <div class="prodcard">
+    <div class="prodcard" id="buy">
       <img src="cover.webp" alt="Little Values, Big Impact cover" loading="lazy">
       <h3>Little Values, Big Impact</h3>
       <p>66-page printable PDF · Ages 3+ · Instant download</p>
       <p class="pprice"><s>$4.99</s>$1.99</p>
       <p>Limited offer: first 50 copies</p>
       <a href="https://mylittlevalues.gumroad.com/l/ctidp" target="_blank" rel="noopener">GET YOUR WORKBOOK</a>
+      <form class="news" id="news" style="margin-top:16px">
+        <label for="email" style="position:absolute;left:-9999px">Email address</label>
+        <input id="email" name="email" type="email" placeholder="Email for updates and free activities" required style="width:100%;box-sizing:border-box;padding:14px;border-radius:12px;border:none;font-family:inherit;font-weight:700">
+        <input type="hidden" name="_subject" value="Little Values — new signup">
+        <button type="submit" style="width:100%;margin-top:10px;padding:14px;border-radius:12px;border:2px solid #fff7e8;background:transparent;color:#fff7e8;font-weight:900;font-family:inherit;cursor:pointer">Join</button>
+      </form>
+      <div class="msg" id="newsMsg" role="status"></div>
     </div>
   </section>
 
-  <div class="buy" id="buy">
-    <div class="in">
-      <div>
-        <span class="ribbon"><span>Instant digital download</span></span>
-        <h2>Plant the seeds of kindness today</h2>
-        <p class="t">Nurture these virtues now and watch them shape a beautiful tomorrow.</p>
-        <ul class="tick"><li>30 virtues in one book</li><li>Ages 3+ · 66 pages — 30 virtues and 30 activities</li><li>Plus a 30-Day Tracker, Values Jar &amp; Certificate</li><li>Print at home or use on a tablet</li><li>A gift that grows with the child</li></ul>
-      </div>
-      <div class="card">
-        <figure class="coverbuy"><img src="cover.webp" alt="Cover of Little Values, Big Impact: woodland animals gathered around a bear reading a book titled Be Kind" width="760" height="950" loading="lazy" decoding="async"></figure>
-        <div class="row"><b>Little Values, Big Impact</b><span class="price" id="price"><span class="wasprice">$4.99</span>$1.99</span></div>
-
-        <small>66-page printable PDF · Instant digital download · Print at home or use on a tablet.</small><small>by My Little Values Journey</small>
-        <a class="btn" id="buyBtn" href="https://mylittlevalues.gumroad.com/l/ctidp" target="_blank" rel="noopener">Get your workbook</a>
-        <form class="news" id="news">
-          <label for="email" style="position:absolute;left:-9999px">Email address</label>
-          <input id="email" name="email" type="email" placeholder="Email for updates and free activities" required>
-          <input type="hidden" name="_subject" value="Little Values — new signup">
-          <button class="btn sm line" type="submit">Join</button>
-        </form>
-        <div class="msg" id="newsMsg" role="status"></div>
-      </div>
-    </div>
-  </div>
 </main>
 
 <footer class="foot">
