@@ -437,6 +437,18 @@
 .herov2{padding-top:20px;padding-bottom:20px}
 .medallions{padding-top:12px;padding-bottom:12px}
 .medal2 img{width:92px;height:92px}
+
+/* Standard first screen */
+#top{min-height:calc(100svh - 76px);display:flex;flex-direction:column}
+.herov2{flex:1;display:grid;grid-template-columns:52% 48%;align-items:center;gap:48px;padding:32px 56px}
+.herov2 h1{font-size:64px;line-height:1.02;margin:0 0 16px}
+.herov2 .sub{font-size:24px;margin:0 0 14px}
+.herov2 .desc{font-size:17px;line-height:1.6;max-width:520px}
+.herov2 .coverwrap{max-width:500px;justify-self:center}
+.medallions{display:grid;grid-template-columns:repeat(4,1fr);max-width:920px;width:100%;margin:auto auto 0;padding:20px 56px 24px;justify-items:center}
+.medal2 img{width:96px;height:96px}
+.medal2{gap:8px}
+@media(max-width:900px){#top{min-height:0}.herov2{grid-template-columns:1fr;padding:28px 22px;gap:28px}.herov2 h1{font-size:44px}.medallions{padding:16px 12px 20px}.medal2 img{width:72px;height:72px}}
 </style>
 <title>My Little Values Journey | 30 Virtues for Kind, Confident Kids</title>
 <meta name="description" content="My Little Values Journey is a digital children's book with 30 virtues — kindness, courage, honesty and more — for bedtime reading, classrooms and family conversations. Preview the first pages free.">
