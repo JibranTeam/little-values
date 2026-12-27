@@ -842,7 +842,7 @@ details p{color:var(--muted);margin-top:10px}
       <p class="desc">A 30-day character-building workbook filled with simple activities that help children practise kindness, patience, honesty, respect and more.</p>
       <div class="badges"><span class="hot">Ages 3+</span><span>30 Values</span><span>30 Activities</span><span>Printable PDF</span></div>
       <p class="price2"><span class="offerlabel">Limited offer: first 50 copies</span><span class="wasprice">$4.99</span> $1.99</p>
-      <span style="display:inline-flex;gap:12px;flex-wrap:wrap;align-items:center"><a class="get" href="https://mylittlevalues.gumroad.com/l/ctidp" target="_blank" rel="noopener">GET YOUR WORKBOOK</a><a class="get" href="#preview" style="background:#fffdf4!important;color:#1e6b34!important;border:2px solid #1e6b34">FREE PREVIEW</a></span>
+      <span style="display:inline-flex;gap:12px;flex-wrap:wrap;align-items:center"><a class="get" href="https://mylittlevalues.gumroad.com/l/ctidp" target="_blank" rel="noopener">GET YOUR WORKBOOK</a><a class="get" href="/free-preview" style="background:#fffdf4!important;color:#1e6b34!important;border:2px solid #1e6b34">FREE PREVIEW</a></span>
       <div class="trustrow"><span>Instant download</span><span>Secure checkout via Gumroad</span><span>Print again for your family</span></div>
       </div>
       <div class="coverwrap" id="book">
@@ -925,22 +925,6 @@ details p{color:var(--muted);margin-top:10px}
     </div>
   </section>
 
-  <section class="page vine" id="preview">
-    <div class="hd">
-      <span class="ribbon"><span>Free preview</span></span>
-      <h2>See inside the workbook</h2>
-      <p class="lead">See the artwork and words before you buy. Flip through a few pages right in your browser. Every preview page carries a My Little Values Journey watermark.</p>
-    </div>
-    <div class="reader">
-      <div class="spread" id="spread" aria-live="polite"></div>
-      <div class="ctrl">
-        <button class="btn sm line" id="prev" type="button" aria-label="Previous page">← Back</button>
-        <span class="count" id="count"></span>
-        <button class="btn sm" id="next" type="button" aria-label="Next page">Next →</button>
-      </div>
-      <div class="thumbs" id="thumbs" aria-label="Loaded pages"></div>
-    </div>
-  </section>
 
 
 
@@ -1181,6 +1165,7 @@ details p{color:var(--muted);margin-top:10px}
     .catch(function(){document.getElementById('exitMsg').textContent='Something went wrong. Please try again.';});});
 
   var spreadEl=document.getElementById('spread'),countEl=document.getElementById('count');
+  if(spreadEl){
   function sample(n,bg,shape){
     return '<svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="400" fill="'+bg+'"/>'+shape+
     '<text x="150" y="368" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="15" fill="#23331F">Sample page '+n+'</text></svg>';
@@ -1269,6 +1254,7 @@ details p{color:var(--muted);margin-top:10px}
     pages=list.map(function(p){return {src:p.url,name:p.file_name}});idx=Math.max(0,Math.min(list.length-1,savedPage()));render();
   }).catch(function(){});
   render();
+  }
 })();
 </script>
 
