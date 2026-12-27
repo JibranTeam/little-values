@@ -931,7 +931,7 @@ details p{color:var(--muted);margin-top:10px}
 
   var buy=document.getElementById('buyBtn');
   if(SETTINGS.price){var pr=document.getElementById('price');if(pr)pr.textContent=SETTINGS.price;var pth=document.getElementById('priceTagHero');if(pth)pth.textContent=SETTINGS.price}
-  if(SETTINGS.buyUrl){buy.href=SETTINGS.buyUrl;buy.target='_blank';buy.rel='noopener'}
+  if(SETTINGS.buyUrl&&buy){buy.href=SETTINGS.buyUrl;buy.target='_blank';buy.rel='noopener'}
   document.getElementById('yr').textContent=new Date().getFullYear();
 
   /* ---- living scene ---- */
