@@ -167,6 +167,27 @@
 .offerlabel{display:block;font-size:.8rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#c0392b;margin-bottom:2px}
 
 .launchline{display:block;font-size:.92rem;font-weight:800;color:#c0392b;margin:2px auto 8px}
+
+/* Premium sales: quiz, virtue of day, sticky buy bar */
+.quizwrap{max-width:760px;margin:10px auto;text-align:center}
+.quizcard{background:linear-gradient(160deg,#fffdf4,#eaf7e2);border:3px solid #bfe3c8;border-radius:26px;padding:30px clamp(18px,4vw,42px);box-shadow:0 18px 40px #23331f22}
+.quizcard h2{margin:6px 0 8px}
+.quizq{font-weight:800;font-size:1.12rem;color:var(--forest);min-height:34px}
+.quizopts{display:grid;gap:12px;margin-top:16px}
+.quizopts button{font-family:inherit;font-weight:800;font-size:1rem;padding:15px 18px;border-radius:16px;border:2px solid #cfe0b8;background:#fff;color:#17351f;cursor:pointer;transition:transform .15s,border-color .15s}
+.quizopts button:hover{transform:translateY(-2px);border-color:#5E9A3F}
+.quizresult{display:none}.quizresult.show{display:block}
+.quizresult .big{font-family:var(--display);font-size:2rem;color:#1e6b34;margin:8px 0}
+.votd{max-width:760px;margin:26px auto 0;background:linear-gradient(135deg,#1e6b34,#2f8f4e);color:#fff;border-radius:26px;padding:26px clamp(18px,4vw,42px);text-align:center;box-shadow:0 18px 40px #1e6b3444}
+.votd small{letter-spacing:.16em;text-transform:uppercase;font-weight:900;color:#ffe9a8}
+.votd h3{font-family:var(--display);font-size:1.9rem;margin:8px 0 6px;color:#fff}
+.votd p{margin:0;color:#eaf7e2;font-weight:600}
+.stickybuy{position:fixed;left:50%;transform:translate(-50%,120%);bottom:14px;z-index:90;display:flex;align-items:center;gap:14px;background:#fffdf4f2;backdrop-filter:blur(8px);border:2px solid #bfe3c8;border-radius:999px;padding:8px 10px 8px 20px;box-shadow:0 16px 38px #23331f33;transition:transform .35s;max-width:94vw}
+.stickybuy.show{transform:translate(-50%,0)}
+.stickybuy .sp{font-weight:900;color:#1e6b34;white-space:nowrap}
+.stickybuy .sp s{color:#8a7a5f;font-weight:700;margin-right:6px}
+.stickybuy a{background:linear-gradient(135deg,#2f8f4e,#1e6b34);color:#fff;font-weight:900;text-decoration:none;padding:13px 24px;border-radius:999px;white-space:nowrap}
+@media(max-width:560px){.stickybuy{gap:9px;padding-left:14px}.stickybuy a{padding:12px 16px}}
 </style>
 <title>My Little Values Journey | 30 Virtues for Kind, Confident Kids</title>
 <meta name="description" content="My Little Values Journey is a digital children's book with 30 virtues — kindness, courage, honesty and more — for bedtime reading, classrooms and family conversations. Preview the first pages free.">
@@ -632,6 +653,32 @@ details p{color:var(--muted);margin-top:10px}
   </section>
 
 
+
+  <section class="page vine" id="quiz">
+    <div class="quizwrap">
+      <div class="quizcard">
+        <span class="ribbon"><span>60-second quiz</span></span>
+        <h2>Which virtue does your child need most?</h2>
+        <div id="quizBody">
+          <p class="quizq" id="quizQ"></p>
+          <div class="quizopts" id="quizOpts"></div>
+        </div>
+        <div class="quizresult" id="quizResult">
+          <p class="quizq">Start with this virtue first:</p>
+          <p class="big" id="quizVirtue"></p>
+          <p id="quizText" style="font-weight:600"></p>
+          <p><a class="get" href="https://mylittlevalues.gumroad.com/l/ctidp" target="_blank" rel="noopener">Start Day 1 for $1.99</a></p>
+          <p><button type="button" id="quizAgain" style="background:none;border:none;font-weight:800;color:#1e6b34;cursor:pointer;font-family:inherit">Take the quiz again</button></p>
+        </div>
+      </div>
+      <div class="votd">
+        <small>Virtue of the Day</small>
+        <h3 id="votdName"></h3>
+        <p id="votdChallenge"></p>
+      </div>
+    </div>
+  </section>
+
   <section class="page vine" id="virtues">
     <div class="hd">
       <span class="ribbon"><span>Inside the book</span></span>
@@ -827,6 +874,41 @@ details p{color:var(--muted);margin-top:10px}
     grid.appendChild(b);
   });
 
+
+  /* Quiz */
+  var quizData=[
+    {q:'When something is hard, your child usually...',o:[['Gives up quickly','Perseverance'],['Gets frustrated or angry','Patience'],['Asks for help right away','Courage']]},
+    {q:'With other children, your child...',o:[['Finds sharing difficult','Sharing'],['Is shy and holds back','Be Yourself'],['Sometimes forgets manners','Good Manners']]},
+    {q:'At home, the biggest daily battle is...',o:[['Listening the first time','Listening'],['Tidying and responsibility','Responsibility'],['Screens and self-control','Self Control']]}
+  ];
+  var quizStep=0,quizScore={},quizQ=document.getElementById('quizQ'),quizOpts=document.getElementById('quizOpts');
+  function quizRender(){
+    if(quizStep>=quizData.length){
+      var best=null,bn=-1;for(var k in quizScore){if(quizScore[k]>bn){bn=quizScore[k];best=k;}}
+      document.getElementById('quizBody').style.display='none';
+      document.getElementById('quizVirtue').textContent=best;
+      document.getElementById('quizText').textContent=best+' is one of 30 virtues in the workbook, with its own illustrated page and activity challenge. One virtue a day, 30 days, Ages 3+.';
+      document.getElementById('quizResult').classList.add('show');return;
+    }
+    var d=quizData[quizStep];quizQ.textContent=(quizStep+1)+' of 3 · '+d.q;quizOpts.innerHTML='';
+    d.o.forEach(function(o){var b=document.createElement('button');b.type='button';b.textContent=o[0];
+      b.addEventListener('click',function(){quizScore[o[1]]=(quizScore[o[1]]||0)+1;quizStep++;quizRender();});
+      quizOpts.appendChild(b);});
+  }
+  if(quizQ){quizRender();
+    document.getElementById('quizAgain').addEventListener('click',function(){quizStep=0;quizScore={};
+      document.getElementById('quizResult').classList.remove('show');
+      document.getElementById('quizBody').style.display='';quizRender();});}
+  /* Virtue of the Day */
+  var votdChallenges={'Patience':'Wait calmly for one whole minute today.','Kindness':'Help someone without being asked.','Perseverance':'Try the hard thing one more time.','Be Yourself':'Share one thing you love with pride.','Sharing':'Share a favorite toy or snack today.','Helping Others':'Do one helpful job at home.','Hope':'Name one good thing coming tomorrow.','Gratitude':'Say thank you to three people today.','Respect':'Listen fully before you speak.','Responsibility':'Finish one job all by yourself.','Courage':'Try one brave small thing today.','Learning':'Learn one new word today.','Reflection':'Think about the best part of your day.','Love & Empathy':'Ask someone how they feel today.','Honesty':'Tell the truth even when it is hard.','Determination':'Keep going until the job is done.','Friendship':'Invite someone to play today.','Work Smart':'Plan before you start today.','Creativity':'Draw something nobody has seen before.','Forgiveness':'Let go of one small grudge today.','Discipline':'Do your routine without a reminder.','Curiosity':'Ask three why questions today.','Teamwork':'Build something together today.','Self Control':'Take three deep breaths before reacting.','Listening':'Listen to a whole story without interrupting.','Good Manners':'Use please, thank you and excuse me all day.','Caring for Nature':'Water a plant or pick up litter today.','Asking for Help':'Ask for help politely when you need it.','Problem Solving':'Solve one puzzle or problem today.','Healthy Habits':'Eat one healthy snack and move your body.'};
+  var dayIdx=Math.floor(Date.now()/86400000)%vs.length;var votdName=vs[dayIdx].replace('&amp;','&');
+  var vn=document.getElementById('votdName'),vc=document.getElementById('votdChallenge');
+  if(vn){vn.textContent=votdName;vc.textContent='Today\u2019s mini challenge: '+(votdChallenges[votdName]||'Practice this virtue today.');}
+  /* Sticky buy bar */
+  var sticky=document.getElementById('stickyBuy');
+  if(sticky){window.addEventListener('scroll',function(){
+    sticky.classList.toggle('show',window.scrollY>520);},{passive:true});}
+
   var spreadEl=document.getElementById('spread'),countEl=document.getElementById('count');
   function sample(n,bg,shape){
     return '<svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="400" fill="'+bg+'"/>'+shape+
@@ -941,4 +1023,9 @@ details p{color:var(--muted);margin-top:10px}
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
+
+<div class="stickybuy" id="stickyBuy">
+  <span class="sp"><s>$4.99</s>$1.99</span>
+  <a href="https://mylittlevalues.gumroad.com/l/ctidp" target="_blank" rel="noopener">GET YOUR WORKBOOK</a>
+</div>
 </body></html>
