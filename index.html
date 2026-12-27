@@ -206,7 +206,7 @@
 .urgency{margin:14px 0;text-align:left}
 .urgency .ubar{height:12px;background:#ffffff33;border-radius:999px;overflow:hidden}
 .urgency .ubar i{display:block;height:100%;background:linear-gradient(90deg,#F0C94E,#e58a1f)}
-.urgency p{margin:6px 0 0;font-weight:800;color:#ffe9a8}
+.urgency p{margin:6px 0 0;font-weight:900;color:#7a4a08;background:#ffe9a8;display:inline-block;padding:4px 12px;border-radius:999px}
 .exitmodal{position:fixed;inset:0;z-index:120;background:#17351f99;display:none;align-items:center;justify-content:center;padding:18px}
 .exitmodal.show{display:flex}
 .exitcard{background:#fffdf4;border-radius:26px;max-width:440px;width:100%;padding:32px 28px;text-align:center;box-shadow:0 24px 60px #00000055;position:relative}
@@ -977,8 +977,9 @@ details p{color:var(--muted);margin-top:10px}
   /* Exit free sample */
   var exitModal=document.getElementById('exitModal'),exitShown=false;
   function showExit(){if(exitShown||!exitModal)return;exitShown=true;exitModal.classList.add('show');}
-  document.addEventListener('mouseleave',function(e){if(e.clientY<8)showExit();});
-  setTimeout(function(){/* mobile fallback after 75s if not bought */},75000);
+  document.addEventListener('mouseout',function(e){if(!e.relatedTarget&&e.clientY<10)showExit();});
+  document.documentElement.addEventListener('mouseleave',function(e){if(e.clientY<10)showExit();});
+  setTimeout(showExit,90000);
   var exitClose=document.getElementById('exitClose');
   if(exitClose)exitClose.addEventListener('click',function(){exitModal.classList.remove('show');});
   var exitForm=document.getElementById('exitForm');
