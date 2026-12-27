@@ -188,6 +188,31 @@
 .stickybuy .sp s{color:#8a7a5f;font-weight:700;margin-right:6px}
 .stickybuy a{background:linear-gradient(135deg,#2f8f4e,#1e6b34);color:#fff;font-weight:900;text-decoration:none;padding:13px 24px;border-radius:999px;white-space:nowrap}
 @media(max-width:560px){.stickybuy{gap:9px;padding-left:14px}.stickybuy a{padding:12px 16px}}
+
+/* Ideas 4-8: flip preview, certificate name, value stack, urgency, exit sample */
+.spread{perspective:1200px}
+.spread .pg{animation:pageflip .55s ease;transform-origin:left center}
+@keyframes pageflip{from{transform:rotateY(-38deg);opacity:.35}to{transform:rotateY(0);opacity:1}}
+.certwrap{max-width:760px;margin:10px auto;text-align:center}
+.certbox{background:linear-gradient(160deg,#fffdf4,#fdf3d8);border:3px solid #e8cf8a;border-radius:26px;padding:30px clamp(18px,4vw,42px);box-shadow:0 18px 40px #23331f22}
+.certpaper{background:#fff;border:2px dashed #c9a227;border-radius:18px;padding:26px 18px;margin-top:18px}
+.certpaper small{letter-spacing:.16em;text-transform:uppercase;font-weight:900;color:#a87408}
+.certpaper .cname{font-family:var(--display);font-size:2.2rem;color:#1e6b34;margin:10px 0 4px;min-height:52px}
+.certinput{font-family:inherit;font-weight:700;font-size:1rem;padding:14px 18px;border-radius:14px;border:2px solid #cfe0b8;width:min(360px,90%);text-align:center}
+.stack{list-style:none;padding:0;margin:14px 0;text-align:left}
+.stack li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed #ffffff44;font-weight:700}
+.stack li.total{border-bottom:none;font-size:1.05rem}
+.stack s{color:#ffd9a8}
+.urgency{margin:14px 0;text-align:left}
+.urgency .ubar{height:12px;background:#ffffff33;border-radius:999px;overflow:hidden}
+.urgency .ubar i{display:block;height:100%;background:linear-gradient(90deg,#F0C94E,#e58a1f)}
+.urgency p{margin:6px 0 0;font-weight:800;color:#ffe9a8}
+.exitmodal{position:fixed;inset:0;z-index:120;background:#17351f99;display:none;align-items:center;justify-content:center;padding:18px}
+.exitmodal.show{display:flex}
+.exitcard{background:#fffdf4;border-radius:26px;max-width:440px;width:100%;padding:32px 28px;text-align:center;box-shadow:0 24px 60px #00000055;position:relative}
+.exitcard h3{font-family:var(--display);font-size:1.7rem;color:#1e6b34;margin:6px 0}
+.exitcard input{font-family:inherit;font-weight:700;padding:14px 16px;border-radius:14px;border:2px solid #cfe0b8;width:100%;box-sizing:border-box;margin:12px 0}
+.exitclose{position:absolute;top:10px;right:14px;background:none;border:none;font-size:1.4rem;cursor:pointer;color:#6B4423}
 </style>
 <title>My Little Values Journey | 30 Virtues for Kind, Confident Kids</title>
 <meta name="description" content="My Little Values Journey is a digital children's book with 30 virtues — kindness, courage, honesty and more — for bedtime reading, classrooms and family conversations. Preview the first pages free.">
@@ -721,6 +746,24 @@ details p{color:var(--muted);margin-top:10px}
     </div>
   </section>
 
+
+  <section class="page vine" id="certificate">
+    <div class="certwrap">
+      <div class="certbox">
+        <span class="ribbon"><span>Values Hero certificate</span></span>
+        <h2>Imagine their name here</h2>
+        <p style="font-weight:600">Type your child's name and see the completion certificate inside the workbook.</p>
+        <input class="certinput" id="certName" type="text" maxlength="30" placeholder="Child's name, e.g. Aisha" aria-label="Child's name">
+        <div class="certpaper">
+          <small>Certificate of Completion</small>
+          <p class="cname" id="certDisplay">Your Child</p>
+          <p style="font-weight:700;margin:0">has completed 30 Days of Growing Good Character</p>
+          <p style="margin:8px 0 0;color:#6B4423;font-weight:700">My Little Values Journey</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="page vine" id="categories">
     <div class="hd">
       <span class="ribbon"><span>Shop by category</span></span>
@@ -782,6 +825,18 @@ details p{color:var(--muted);margin-top:10px}
       <div class="card">
         <figure class="coverbuy"><img src="cover.webp" alt="Cover of Little Values, Big Impact: woodland animals gathered around a bear reading a book titled Be Kind" width="760" height="950" loading="lazy" decoding="async"></figure>
         <div class="row"><b>Little Values, Big Impact</b><span class="price" id="price"><span class="wasprice">$4.99</span>$1.99</span></div>
+
+        <ul class="stack">
+          <li><span>66-page values workbook</span><s>$4.99</s></li>
+          <li><span>30 activity challenges</span><span>Included</span></li>
+          <li><span>30-Day Tracker + Values Jar</span><span>Included</span></li>
+          <li><span>Completion certificate</span><span>Included</span></li>
+          <li class="total"><span>Launch offer today</span><span>$1.99</span></li>
+        </ul>
+        <div class="urgency">
+          <div class="ubar"><i style="width:0%"></i></div>
+          <p>Launch copies claimed: 0 of 50</p>
+        </div>
         <small>66-page printable PDF · Instant digital download · Print at home or use on a tablet.</small><small>by My Little Values Journey</small>
         <a class="btn" id="buyBtn" href="#buy">Get your workbook</a>
         <form class="news" id="news">
@@ -914,6 +969,25 @@ details p{color:var(--muted);margin-top:10px}
     document.addEventListener('scroll',stickyCheck,{passive:true});
     setInterval(stickyCheck,600);stickyCheck();
 
+
+  /* Certificate name preview */
+  var certInput=document.getElementById('certName'),certDisplay=document.getElementById('certDisplay');
+  if(certInput){certInput.addEventListener('input',function(){
+    certDisplay.textContent=certInput.value.trim()||'Your Child';});}
+  /* Exit free sample */
+  var exitModal=document.getElementById('exitModal'),exitShown=false;
+  function showExit(){if(exitShown||!exitModal)return;exitShown=true;exitModal.classList.add('show');}
+  document.addEventListener('mouseleave',function(e){if(e.clientY<8)showExit();});
+  setTimeout(function(){/* mobile fallback after 75s if not bought */},75000);
+  var exitClose=document.getElementById('exitClose');
+  if(exitClose)exitClose.addEventListener('click',function(){exitModal.classList.remove('show');});
+  var exitForm=document.getElementById('exitForm');
+  if(exitForm)exitForm.addEventListener('submit',function(e){e.preventDefault();
+    var em=document.getElementById('exitEmail').value;
+    fetch('https://formspree.io/f/xdeekyqk',{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify({email:em,_subject:'Little Values — free Day 1 sample',form:'little-values-free-sample'})})
+    .then(function(){document.getElementById('exitMsg').textContent='Done. Check your email soon for Day 1 free.';})
+    .catch(function(){document.getElementById('exitMsg').textContent='Something went wrong. Please try again.';});});
+
   var spreadEl=document.getElementById('spread'),countEl=document.getElementById('count');
   function sample(n,bg,shape){
     return '<svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="400" fill="'+bg+'"/>'+shape+
@@ -1032,5 +1106,19 @@ details p{color:var(--muted);margin-top:10px}
 <div class="stickybuy" id="stickyBuy">
   <span class="sp"><s>$4.99</s>$1.99</span>
   <a href="https://mylittlevalues.gumroad.com/l/ctidp" target="_blank" rel="noopener">GET YOUR WORKBOOK</a>
+</div>
+
+<div class="exitmodal" id="exitModal" role="dialog" aria-label="Free sample">
+  <div class="exitcard">
+    <button class="exitclose" id="exitClose" type="button" aria-label="Close">×</button>
+    <span class="ribbon"><span>Free sample</span></span>
+    <h3>Wait, take Day 1 free</h3>
+    <p style="font-weight:600">Get the first virtue page and activity free by email. No spam, just one free activity.</p>
+    <form id="exitForm">
+      <input type="email" id="exitEmail" placeholder="Your email address" required aria-label="Email address">
+      <button class="get" type="submit" style="border:none;cursor:pointer;font-family:inherit">Send my free Day 1</button>
+    </form>
+    <p id="exitMsg" style="font-weight:800;color:#1e6b34"></p>
+  </div>
 </div>
 </body></html>
