@@ -167,6 +167,67 @@
 .offerlabel{display:block;font-size:.8rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#c0392b;margin-bottom:2px}
 
 .launchline{display:block;font-size:.92rem;font-weight:800;color:#c0392b;margin:2px auto 8px}
+
+/* Premium sales: quiz, virtue of day, sticky buy bar */
+.quizwrap{max-width:760px;margin:10px auto;text-align:center}
+.quizcard{background:linear-gradient(160deg,#fffdf4,#eaf7e2);border:3px solid #bfe3c8;border-radius:26px;padding:30px clamp(18px,4vw,42px);box-shadow:0 18px 40px #23331f22}
+.quizcard h2{margin:6px 0 8px}
+.quizq{font-weight:800;font-size:1.12rem;color:var(--forest);min-height:34px}
+.quizopts{display:grid;gap:12px;margin-top:16px}
+.quizopts button{font-family:inherit;font-weight:800;font-size:1rem;padding:15px 18px;border-radius:16px;border:2px solid #cfe0b8;background:#fff;color:#17351f;cursor:pointer;transition:transform .15s,border-color .15s}
+.quizopts button:hover{transform:translateY(-2px);border-color:#5E9A3F}
+.quizresult{display:none}.quizresult.show{display:block}
+.quizresult .big{font-family:var(--display);font-size:2rem;color:#1e6b34;margin:8px 0}
+.votd{max-width:760px;margin:26px auto 0;background:linear-gradient(135deg,#1e6b34,#2f8f4e);color:#fff;border-radius:26px;padding:26px clamp(18px,4vw,42px);text-align:center;box-shadow:0 18px 40px #1e6b3444}
+.votd small{letter-spacing:.16em;text-transform:uppercase;font-weight:900;color:#ffe9a8}
+.votd h3{font-family:var(--display);font-size:1.9rem;margin:8px 0 6px;color:#fff}
+.votd p{margin:0;color:#eaf7e2;font-weight:600}
+.stickybuy{position:fixed;left:50%;transform:translate(-50%,120%);bottom:14px;z-index:90;display:flex;align-items:center;gap:14px;background:#fffdf4f2;backdrop-filter:blur(8px);border:2px solid #bfe3c8;border-radius:999px;padding:8px 10px 8px 20px;box-shadow:0 16px 38px #23331f33;transition:transform .35s;max-width:94vw}
+.stickybuy.show{transform:translate(-50%,0)}
+.stickybuy .sp{font-weight:900;color:#1e6b34;white-space:nowrap}
+.stickybuy .sp s{color:#8a7a5f;font-weight:700;margin-right:6px}
+.stickybuy a{background:linear-gradient(135deg,#2f8f4e,#1e6b34);color:#fff;font-weight:900;text-decoration:none;padding:13px 24px;border-radius:999px;white-space:nowrap}
+@media(max-width:560px){.stickybuy{gap:9px;padding-left:14px}.stickybuy a{padding:12px 16px}}
+
+/* Ideas 4-8: flip preview, certificate name, value stack, urgency, exit sample */
+.spread{perspective:1200px}
+.spread .pg{animation:pageflip .55s ease;transform-origin:left center}
+@keyframes pageflip{from{transform:rotateY(-38deg);opacity:.35}to{transform:rotateY(0);opacity:1}}
+.certwrap{max-width:760px;margin:10px auto;text-align:center}
+.certbox{background:linear-gradient(160deg,#fffdf4,#fdf3d8);border:3px solid #e8cf8a;border-radius:26px;padding:30px clamp(18px,4vw,42px);box-shadow:0 18px 40px #23331f22}
+.certpaper{background:#fff;border:2px dashed #c9a227;border-radius:18px;padding:26px 18px;margin-top:18px}
+.certpaper small{letter-spacing:.16em;text-transform:uppercase;font-weight:900;color:#a87408}
+.certpaper .cname{font-family:var(--display);font-size:2.2rem;color:#1e6b34;margin:10px 0 4px;min-height:52px}
+.certinput{font-family:inherit;font-weight:700;font-size:1rem;padding:14px 18px;border-radius:14px;border:2px solid #cfe0b8;width:min(360px,90%);text-align:center}
+.stack{list-style:none;padding:0;margin:14px 0;text-align:left}
+.stack li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed #ffffff44;font-weight:700}
+.stack li.total{border-bottom:none;font-size:1.05rem}
+.stack s{color:#ffd9a8}
+.urgency{margin:14px 0;text-align:left}
+.urgency .ubar{height:12px;background:#ffffff33;border-radius:999px;overflow:hidden}
+.urgency .ubar i{display:block;height:100%;background:linear-gradient(90deg,#F0C94E,#e58a1f)}
+.urgency p{margin:6px 0 0;font-weight:900;color:#7a4a08;background:#ffe9a8;display:inline-block;padding:4px 12px;border-radius:999px}
+.exitmodal{position:fixed;inset:0;z-index:120;background:#17351f99;display:none;align-items:center;justify-content:center;padding:18px}
+.exitmodal.show{display:flex}
+.exitcard{background:#fffdf4;border-radius:26px;max-width:440px;width:100%;padding:32px 28px;text-align:center;box-shadow:0 24px 60px #00000055;position:relative}
+.exitcard h3{font-family:var(--display);font-size:1.7rem;color:#1e6b34;margin:6px 0}
+.exitcard input{font-family:inherit;font-weight:700;padding:14px 16px;border-radius:14px;border:2px solid #cfe0b8;width:100%;box-sizing:border-box;margin:12px 0}
+.exitclose{position:absolute;top:10px;right:14px;background:none;border:none;font-size:1.4rem;cursor:pointer;color:#6B4423}
+
+/* UI/UX round: trust, guarantee, FAQ, rhythm, reviews */
+.trustrow{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin:14px auto 4px;font-weight:800;font-size:.88rem;color:#39543a}
+.trustrow span::before{content:"✓ ";color:#2f8f4e}
+.guarantee{margin:10px auto 0;font-weight:700;font-size:.9rem;color:#6B4423}
+.page{margin-block:clamp(26px,4.5vw,52px)}
+.faq details{border:2px solid #d8e8c8;border-radius:16px;padding:6px 18px;margin:12px 0;background:#ffffff66}
+.faq summary{cursor:pointer;font-weight:900;padding:14px 4px;font-size:1.02rem;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";float:right;font-size:1.3rem;color:#2f8f4e}
+.faq details[open] summary::after{content:"–"}
+.faq details p{padding:0 4px 16px;margin:0;font-weight:600;line-height:1.55}
+.reviewbox{max-width:760px;margin:10px auto;text-align:center;background:linear-gradient(160deg,#fffdf4,#eaf7e2);border:3px solid #bfe3c8;border-radius:26px;padding:30px clamp(18px,4vw,42px)}
+.reviewbox .stars{color:#e8a317;font-size:1.5rem;letter-spacing:4px}
+@media(max-width:700px){.faq summary{padding:16px 4px}}
 </style>
 <title>My Little Values Journey | 30 Virtues for Kind, Confident Kids</title>
 <meta name="description" content="My Little Values Journey is a digital children's book with 30 virtues — kindness, courage, honesty and more — for bedtime reading, classrooms and family conversations. Preview the first pages free.">
@@ -188,6 +249,8 @@
 <meta name="twitter:title" content="My Little Values Journey | 30 Virtues for Kind, Confident Kids">
 <meta name="twitter:description" content="30 timeless virtues for bedtime reading, classrooms and family conversations. Preview the first pages free.">
 <meta name="twitter:image" content="https://mylittlevalues.vercel.app/cover.webp">
+<link rel="preload" as="image" href="cover.webp" fetchpriority="high">
+<link rel="preconnect" href="https://mylittlevalues.gumroad.com">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 21C-3 11 3 1 9 1c2 0 3 1 3 3 0-2 1-3 3-3 6 0 12 10-3 20z' fill='%235E9A3F'/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -609,6 +672,8 @@ details p{color:var(--muted);margin-top:10px}
       <span class="dl">Digital download</span>
       <a class="get" href="https://mylittlevalues.gumroad.com/l/ctidp" target="_blank" rel="noopener">GET YOUR WORKBOOK</a>
       <a class="prevlink" href="#preview">Explore the free preview first</a>
+      <div class="trustrow"><span>Instant download</span><span>Secure checkout via Gumroad</span><span>Print again for your family</span></div>
+      <p class="guarantee">Try Day 1 free first. Not right for your child? Email us within 7 days.</p>
     </div>
     <div class="cleanblock">
       <h2>What children will learn</h2>
@@ -631,6 +696,32 @@ details p{color:var(--muted);margin-top:10px}
     </div>
   </section>
 
+
+
+  <section class="page vine" id="quiz">
+    <div class="quizwrap">
+      <div class="quizcard">
+        <span class="ribbon"><span>60-second quiz</span></span>
+        <h2>Which virtue does your child need most?</h2>
+        <div id="quizBody">
+          <p class="quizq" id="quizQ"></p>
+          <div class="quizopts" id="quizOpts"></div>
+        </div>
+        <div class="quizresult" id="quizResult">
+          <p class="quizq">Start with this virtue first:</p>
+          <p class="big" id="quizVirtue"></p>
+          <p id="quizText" style="font-weight:600"></p>
+          <p><a class="get" href="https://mylittlevalues.gumroad.com/l/ctidp" target="_blank" rel="noopener">Start Day 1 for $1.99</a></p>
+          <p><button type="button" id="quizAgain" style="background:none;border:none;font-weight:800;color:#1e6b34;cursor:pointer;font-family:inherit">Take the quiz again</button></p>
+        </div>
+      </div>
+      <div class="votd">
+        <small>Virtue of the Day</small>
+        <h3 id="votdName"></h3>
+        <p id="votdChallenge"></p>
+      </div>
+    </div>
+  </section>
 
   <section class="page vine" id="virtues">
     <div class="hd">
@@ -671,6 +762,24 @@ details p{color:var(--muted);margin-top:10px}
         <button class="btn sm" id="next" type="button" aria-label="Next page">Next →</button>
       </div>
       <div class="thumbs" id="thumbs" aria-label="Loaded pages"></div>
+    </div>
+  </section>
+
+
+  <section class="page vine" id="certificate">
+    <div class="certwrap">
+      <div class="certbox">
+        <span class="ribbon"><span>Values Hero certificate</span></span>
+        <h2>Imagine their name here</h2>
+        <p style="font-weight:600">Type your child's name and see the completion certificate inside the workbook.</p>
+        <input class="certinput" id="certName" type="text" maxlength="30" placeholder="Child's name, e.g. Aisha" aria-label="Child's name">
+        <div class="certpaper">
+          <small>Certificate of Completion</small>
+          <p class="cname" id="certDisplay">Your Child</p>
+          <p style="font-weight:700;margin:0">has completed 30 Days of Growing Good Character</p>
+          <p style="margin:8px 0 0;color:#6B4423;font-weight:700">My Little Values Journey</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -720,9 +829,15 @@ details p{color:var(--muted);margin-top:10px}
       <details><summary>What do I receive?</summary><p>66-page printable PDF · Instant digital download · Print at home or use on a tablet. You can also read it on a phone or computer.</p></details>
       <details><summary>Who is the book for?</summary><p>Parents and families, teachers and classrooms, and homeschooling families with children ages 3+. Read a virtue together, then do the activity page.</p></details>
       <details><summary>Can I see inside first?</summary><p>Yes. Use the free preview above to turn the first pages.</p></details>
+      <details><summary>How do I print it?</summary><p>Download the PDF, print at home on A4 or Letter, or use it on a tablet. Print only the pages you need each day, or the whole workbook at once.</p></details>
+      <details><summary>Can I use it for more than one child?</summary><p>Yes. One purchase covers your family, print again for siblings. For a whole classroom or school, contact us for group options.</p></details>
       <details><summary>Can I use it in a classroom?</summary><p>Yes. The book works well for character education. Contact us at <a href="mailto:thejimmylab@gmail.com">thejimmylab@gmail.com</a> for group options.</p></details>
     </div>
   </section>
+
+
+
+
 
   <div class="buy" id="buy">
     <div class="in">
@@ -735,6 +850,7 @@ details p{color:var(--muted);margin-top:10px}
       <div class="card">
         <figure class="coverbuy"><img src="cover.webp" alt="Cover of Little Values, Big Impact: woodland animals gathered around a bear reading a book titled Be Kind" width="760" height="950" loading="lazy" decoding="async"></figure>
         <div class="row"><b>Little Values, Big Impact</b><span class="price" id="price"><span class="wasprice">$4.99</span>$1.99</span></div>
+
         <small>66-page printable PDF · Instant digital download · Print at home or use on a tablet.</small><small>by My Little Values Journey</small>
         <a class="btn" id="buyBtn" href="#buy">Get your workbook</a>
         <form class="news" id="news">
@@ -826,6 +942,66 @@ details p{color:var(--muted);margin-top:10px}
     });
     grid.appendChild(b);
   });
+
+
+  /* Quiz */
+  var quizData=[
+    {q:'When something is hard, your child usually...',o:[['Gives up quickly','Perseverance'],['Gets frustrated or angry','Patience'],['Asks for help right away','Courage']]},
+    {q:'With other children, your child...',o:[['Finds sharing difficult','Sharing'],['Is shy and holds back','Be Yourself'],['Sometimes forgets manners','Good Manners']]},
+    {q:'At home, the biggest daily battle is...',o:[['Listening the first time','Listening'],['Tidying and responsibility','Responsibility'],['Screens and self-control','Self Control']]}
+  ];
+  var quizStep=0,quizScore={},quizQ=document.getElementById('quizQ'),quizOpts=document.getElementById('quizOpts');
+  function quizRender(){
+    if(quizStep>=quizData.length){
+      var best=null,bn=-1;for(var k in quizScore){if(quizScore[k]>bn){bn=quizScore[k];best=k;}}
+      document.getElementById('quizBody').style.display='none';
+      document.getElementById('quizVirtue').textContent=best;
+      document.getElementById('quizText').textContent=best+' is one of 30 virtues in the workbook, with its own illustrated page and activity challenge. One virtue a day, 30 days, Ages 3+.';
+      document.getElementById('quizResult').classList.add('show');return;
+    }
+    var d=quizData[quizStep];quizQ.textContent=(quizStep+1)+' of 3 · '+d.q;quizOpts.innerHTML='';
+    d.o.forEach(function(o){var b=document.createElement('button');b.type='button';b.textContent=o[0];
+      b.addEventListener('click',function(){quizScore[o[1]]=(quizScore[o[1]]||0)+1;quizStep++;quizRender();});
+      quizOpts.appendChild(b);});
+  }
+  if(quizQ){quizRender();
+    document.getElementById('quizAgain').addEventListener('click',function(){quizStep=0;quizScore={};
+      document.getElementById('quizResult').classList.remove('show');
+      document.getElementById('quizBody').style.display='';quizRender();});}
+  /* Virtue of the Day */
+  var votdChallenges={'Patience':'Wait calmly for one whole minute today.','Kindness':'Help someone without being asked.','Perseverance':'Try the hard thing one more time.','Be Yourself':'Share one thing you love with pride.','Sharing':'Share a favorite toy or snack today.','Helping Others':'Do one helpful job at home.','Hope':'Name one good thing coming tomorrow.','Gratitude':'Say thank you to three people today.','Respect':'Listen fully before you speak.','Responsibility':'Finish one job all by yourself.','Courage':'Try one brave small thing today.','Learning':'Learn one new word today.','Reflection':'Think about the best part of your day.','Love & Empathy':'Ask someone how they feel today.','Honesty':'Tell the truth even when it is hard.','Determination':'Keep going until the job is done.','Friendship':'Invite someone to play today.','Work Smart':'Plan before you start today.','Creativity':'Draw something nobody has seen before.','Forgiveness':'Let go of one small grudge today.','Discipline':'Do your routine without a reminder.','Curiosity':'Ask three why questions today.','Teamwork':'Build something together today.','Self Control':'Take three deep breaths before reacting.','Listening':'Listen to a whole story without interrupting.','Good Manners':'Use please, thank you and excuse me all day.','Caring for Nature':'Water a plant or pick up litter today.','Asking for Help':'Ask for help politely when you need it.','Problem Solving':'Solve one puzzle or problem today.','Healthy Habits':'Eat one healthy snack and move your body.'};
+  var dayIdx=Math.floor(Date.now()/86400000)%vs.length;var votdName=vs[dayIdx].replace('&amp;','&');
+  var vn=document.getElementById('votdName'),vc=document.getElementById('votdChallenge');
+  if(vn){vn.textContent=votdName;vc.textContent='Today\u2019s mini challenge: '+(votdChallenges[votdName]||'Practice this virtue today.');}
+  /* Sticky buy bar */
+  var sticky=null;
+  var stickyCheck=function(){ if(!sticky)sticky=document.getElementById('stickyBuy'); if(!sticky)return;
+      var y=window.scrollY||document.documentElement.scrollTop||document.body.scrollTop||0;
+      var nearBottom=(y+window.innerHeight)>=(document.documentElement.scrollHeight-260);
+      sticky.classList.toggle('show',y>420&&!nearBottom);};
+    window.addEventListener('scroll',stickyCheck,{passive:true});
+    document.addEventListener('scroll',stickyCheck,{passive:true});
+    setInterval(stickyCheck,600);stickyCheck();
+
+
+  /* Certificate name preview */
+  var certInput=document.getElementById('certName'),certDisplay=document.getElementById('certDisplay');
+  if(certInput){certInput.addEventListener('input',function(){
+    certDisplay.textContent=certInput.value.trim()||'Your Child';});}
+  /* Exit free sample */
+  var exitModal=document.getElementById('exitModal'),exitShown=false;
+  function showExit(){if(exitShown||!exitModal)return;exitShown=true;exitModal.classList.add('show');}
+  document.addEventListener('mouseout',function(e){if(!e.relatedTarget&&e.clientY<10)showExit();});
+  document.documentElement.addEventListener('mouseleave',function(e){if(e.clientY<10)showExit();});
+  setTimeout(showExit,90000);
+  var exitClose=document.getElementById('exitClose');
+  if(exitClose)exitClose.addEventListener('click',function(){exitModal.classList.remove('show');});
+  var exitForm=document.getElementById('exitForm');
+  if(exitForm)exitForm.addEventListener('submit',function(e){e.preventDefault();
+    var em=document.getElementById('exitEmail').value;
+    fetch('https://formspree.io/f/xdeekyqk',{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify({email:em,_subject:'Little Values — free Day 1 sample',form:'little-values-free-sample'})})
+    .then(function(){document.getElementById('exitMsg').textContent='Done. Check your email soon for Day 1 free.';})
+    .catch(function(){document.getElementById('exitMsg').textContent='Something went wrong. Please try again.';});});
 
   var spreadEl=document.getElementById('spread'),countEl=document.getElementById('count');
   function sample(n,bg,shape){
@@ -941,4 +1117,23 @@ details p{color:var(--muted);margin-top:10px}
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
+
+<div class="stickybuy" id="stickyBuy">
+  <span class="sp"><s>$4.99</s>$1.99</span>
+  <a href="https://mylittlevalues.gumroad.com/l/ctidp" target="_blank" rel="noopener">GET YOUR WORKBOOK</a>
+</div>
+
+<div class="exitmodal" id="exitModal" role="dialog" aria-label="Free sample">
+  <div class="exitcard">
+    <button class="exitclose" id="exitClose" type="button" aria-label="Close">×</button>
+    <span class="ribbon"><span>Free sample</span></span>
+    <h3>Wait, take Day 1 free</h3>
+    <p style="font-weight:600">Get the first virtue page and activity free by email. No spam, just one free activity.</p>
+    <form id="exitForm">
+      <input type="email" id="exitEmail" placeholder="Your email address" required aria-label="Email address">
+      <button class="get" type="submit" style="border:none;cursor:pointer;font-family:inherit">Send my free Day 1</button>
+    </form>
+    <p id="exitMsg" style="font-weight:800;color:#1e6b34"></p>
+  </div>
+</div>
 </body></html>
