@@ -182,8 +182,8 @@
 .votd small{letter-spacing:.16em;text-transform:uppercase;font-weight:900;color:#ffe9a8}
 .votd h3{font-family:var(--display);font-size:1.9rem;margin:8px 0 6px;color:#fff}
 .votd p{margin:0;color:#eaf7e2;font-weight:600}
-.stickybuy{position:fixed;left:50%;transform:translate(-50%,120%);bottom:14px;z-index:90;display:flex;align-items:center;gap:14px;background:#fffdf4f2;backdrop-filter:blur(8px);border:2px solid #bfe3c8;border-radius:999px;padding:8px 10px 8px 20px;box-shadow:0 16px 38px #23331f33;transition:transform .35s;max-width:94vw}
-.stickybuy.show{transform:translate(-50%,0)}
+.stickybuy{pointer-events:none;position:fixed;left:50%;transform:translate(-50%,120%);bottom:14px;z-index:90;display:flex;align-items:center;gap:14px;background:#fffdf4f2;backdrop-filter:blur(8px);border:2px solid #bfe3c8;border-radius:999px;padding:8px 10px 8px 20px;box-shadow:0 16px 38px #23331f33;transition:transform .35s;max-width:94vw}
+.stickybuy.show{transform:translate(-50%,0);pointer-events:auto}
 .stickybuy .sp{font-weight:900;color:#1e6b34;white-space:nowrap}
 .stickybuy .sp s{color:#8a7a5f;font-weight:700;margin-right:6px}
 .stickybuy a{background:linear-gradient(135deg,#2f8f4e,#1e6b34);color:#fff;font-weight:900;text-decoration:none;padding:13px 24px;border-radius:999px;white-space:nowrap}
@@ -228,6 +228,7 @@
 .reviewbox{max-width:760px;margin:10px auto;text-align:center;background:linear-gradient(160deg,#fffdf4,#eaf7e2);border:3px solid #bfe3c8;border-radius:26px;padding:30px clamp(18px,4vw,42px)}
 .reviewbox .stars{color:#e8a317;font-size:1.5rem;letter-spacing:4px}
 @media(max-width:700px){.faq summary{padding:16px 4px}}
+.foot{position:relative;z-index:20}.flinks a{display:inline-block;padding:8px 6px}
 </style>
 <title>My Little Values Journey | 30 Virtues for Kind, Confident Kids</title>
 <meta name="description" content="My Little Values Journey is a digital children's book with 30 virtues — kindness, courage, honesty and more — for bedtime reading, classrooms and family conversations. Preview the first pages free.">
@@ -814,7 +815,7 @@ details p{color:var(--muted);margin-top:10px}
       <details><summary>Can I see inside first?</summary><p>Yes. Use the free preview above to turn the first pages.</p></details>
       <details><summary>How do I print it?</summary><p>Download the PDF, print at home on A4 or Letter, or use it on a tablet. Print only the pages you need each day, or the whole workbook at once.</p></details>
       <details><summary>Can I use it for more than one child?</summary><p>Yes. One purchase covers your family, print again for siblings. For a whole classroom or school, contact us for group options.</p></details>
-      <details><summary>Can I use it in a classroom?</summary><p>Yes. The book works well for character education. Contact us at <a href="mailto:thejimmylab@gmail.com">hello@mylittlevalues.com</a> for group options.</p></details>
+      <details><summary>Can I use it in a classroom?</summary><p>Yes. The book works well for character education. Contact us at <a href="https://mail.google.com/mail/?view=cm&fs=1&to=thejimmylab@gmail.com&su=My%20Little%20Values%20Journey" target="_blank" rel="noopener">hello@mylittlevalues.com</a> for group options.</p></details>
     </div>
   </section>
 
@@ -835,7 +836,7 @@ details p{color:var(--muted);margin-top:10px}
         <div class="row"><b>Little Values, Big Impact</b><span class="price" id="price"><span class="wasprice">$4.99</span>$1.99</span></div>
 
         <small>66-page printable PDF · Instant digital download · Print at home or use on a tablet.</small><small>by My Little Values Journey</small>
-        <a class="btn" id="buyBtn" href="#buy">Get your workbook</a>
+        <a class="btn" id="buyBtn" href="https://mylittlevalues.gumroad.com/l/ctidp" target="_blank" rel="noopener">Get your workbook</a>
         <form class="news" id="news">
           <label for="email" style="position:absolute;left:-9999px">Email address</label>
           <input id="email" name="email" type="email" placeholder="Email for updates and free activities" required>
@@ -849,7 +850,7 @@ details p{color:var(--muted);margin-top:10px}
 </main>
 
 <footer class="foot">
-  <div class="band"><b>My Little Values Journey</b>One brave, kind heart at a time · © <span id="yr"></span> All rights reserved<span class="flinks"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="mailto:thejimmylab@gmail.com">Contact</a></span><span class="geo">Instant download · Available in the USA, UK, Canada, Australia and across Europe</span></div>
+  <div class="band"><b>My Little Values Journey</b>One brave, kind heart at a time · © <span id="yr"></span> All rights reserved<span class="flinks"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="https://mail.google.com/mail/?view=cm&fs=1&to=thejimmylab@gmail.com&su=My%20Little%20Values%20Journey" target="_blank" rel="noopener">Contact</a></span><span class="geo">Instant download · Available in the USA, UK, Canada, Australia and across Europe</span></div>
 </footer>
 </div>
 
