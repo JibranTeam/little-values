@@ -279,6 +279,21 @@
 .learnpills span{background:#eaf7e2;border:2px solid #bfe3c8;color:#1e6b34;font-weight:900;padding:10px 16px;border-radius:999px}
 .inclrow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
 .inclrow span{background:#7a3b12;color:#fff7e8;font-weight:800;padding:10px 16px;border-radius:999px}
+
+.editorial{max-width:980px;margin:34px auto;display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,72px);padding:8px 10px}
+.editorial .kick{letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;font-weight:900;color:#a87408}
+.editorial h2{font-size:clamp(1.7rem,3.4vw,2.4rem);line-height:1.08;margin:10px 0 14px;color:#17351f;text-align:left}
+.editorial p.lead2{font-weight:600;color:#5b4a2f;line-height:1.65;margin:0}
+.edlist{list-style:none;margin:0;padding:0}
+.edlist li{display:flex;gap:18px;align-items:baseline;padding:15px 2px;border-bottom:1px solid #d9c9a3}
+.edlist li:first-child{border-top:1px solid #d9c9a3}
+.edlist .n{font-family:var(--display);color:#a87408;font-size:1.05rem;min-width:34px}
+.edlist b{color:#17351f;font-size:1.05rem}
+.edlist small{display:block;color:#6b5a3a;font-weight:600;margin-top:2px}
+.inclline{grid-column:1/-1;text-align:center;font-weight:800;color:#39543a;letter-spacing:.04em;border-top:1px solid #d9c9a3;padding-top:20px}
+.inclline span{margin:0 10px;white-space:nowrap}
+.inclline i{color:#a87408;font-style:normal}
+@media(max-width:760px){.editorial{grid-template-columns:1fr}}
 </style>
 <title>My Little Values Journey | 30 Virtues for Kind, Confident Kids</title>
 <meta name="description" content="My Little Values Journey is a digital children's book with 30 virtues — kindness, courage, honesty and more — for bedtime reading, classrooms and family conversations. Preview the first pages free.">
@@ -737,11 +752,19 @@ details p{color:var(--muted);margin-top:10px}
       <a class="medal2" href="#preview"><img src="blog-family-habit.webp" alt="Activities" loading="lazy">Activities</a>
       <a class="medal2" href="#categories"><img src="blog-classroom.webp" alt="Categories" loading="lazy">Categories</a>
     </div>
-    <div class="learncompact">
-      <h2>What your child will learn</h2>
-      <p class="sub2">Real habits, one virtue a day, in ten minutes.</p>
-      <div class="learnpills"><span>♥ Kindness &amp; Empathy</span><span>♥ Patience &amp; Self-Control</span><span>♥ Honesty &amp; Respect</span><span>♥ Gratitude &amp; Responsibility</span></div>
-      <div class="inclrow"><span>30 virtue pages</span><span>30 activities</span><span>30-Day Tracker</span><span>Values Jar</span><span>Certificate</span></div>
+    <div class="editorial">
+      <div>
+        <span class="kick">Inside the workbook</span>
+        <h2>What your child will learn</h2>
+        <p class="lead2">Real habits, one virtue a day, in ten minutes. Read together, do the activity, watch the change.</p>
+      </div>
+      <ul class="edlist">
+        <li><span class="n">01</span><div><b>Kindness &amp; Empathy</b><small>Notice others, help without being asked.</small></div></li>
+        <li><span class="n">02</span><div><b>Patience &amp; Self-Control</b><small>Wait calmly, breathe before reacting.</small></div></li>
+        <li><span class="n">03</span><div><b>Honesty &amp; Respect</b><small>Tell the truth, listen fully.</small></div></li>
+        <li><span class="n">04</span><div><b>Gratitude &amp; Responsibility</b><small>Say thank you, finish the job.</small></div></li>
+      </ul>
+      <p class="inclline"><span>30 virtue pages</span><i>·</i><span>30 activities</span><i>·</i><span>30-Day Tracker</span><i>·</i><span>Values Jar</span><i>·</i><span>Certificate</span></p>
     </div>
   </section>
 
