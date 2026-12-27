@@ -481,6 +481,26 @@
   #top .editorial{margin-top:56px}
 }
 @media(prefers-reduced-motion:reduce){#top .herov2 .cta-row .get,#top .medal2 img{transition:none}}
+
+/* Cover interactive hover: 3D tilt + glare, seal rides with cover */
+#top .herov2 .coverwrap{
+  transform:perspective(1000px) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg)) scale(var(--cs,1));
+  transition:transform .45s cubic-bezier(.2,.7,.2,1);
+  will-change:transform;cursor:pointer;
+}
+#top .herov2 .coverwrap.tilting{transition:transform .12s ease-out}
+#top .herov2 .coverwrap::after{
+  content:"";position:absolute;inset:0;border-radius:20px;pointer-events:none;z-index:3;
+  background:radial-gradient(520px circle at var(--mx,50%) var(--my,50%),rgba(255,248,224,.34),rgba(255,248,224,.08) 38%,transparent 62%);
+  opacity:0;transition:opacity .35s;
+}
+#top .herov2 .coverwrap.tilting::after{opacity:1}
+#top .herov2 .coverwrap .coverimg{transition:box-shadow .35s}
+#top .herov2 .coverwrap.tilting .coverimg{box-shadow:0 44px 80px rgba(0,0,0,.55),0 0 0 8px rgba(255,250,240,.08)}
+@media(hover:none),(prefers-reduced-motion:reduce){
+  #top .herov2 .coverwrap{transform:none;transition:none}
+  #top .herov2 .coverwrap::after{display:none}
+}
 </style>
 <title>My Little Values Journey | 30 Virtues for Kind, Confident Kids</title>
 <meta name="description" content="My Little Values Journey is a digital children's book with 30 virtues — kindness, courage, honesty and more — for bedtime reading, classrooms and family conversations. Preview the first pages free.">
@@ -1180,14 +1200,28 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
     for(var j=0;j<8;j++){
       put('ff','','--x:'+rnd(2,96).toFixed(1)+'vw;--y:'+rnd(12,92).toFixed(1)+'vh;--dur:'+rnd(6,12).toFixed(1)+'s;--tw:'+rnd(2,5).toFixed(1)+'s;--delay:-'+rnd(0,8).toFixed(1)+'s');
     }
-    /* cover tilt */
-    var book=document.getElementById('book'),hero=book?book.closest('.cleanhero'):null;
-    if(book&&hero){
-    hero.addEventListener('pointermove',function(e){
-      var r=book.getBoundingClientRect(),x=(e.clientX-(r.left+r.width/2))/r.width,y=(e.clientY-(r.top+r.height/2))/r.height;
-      book.style.setProperty('--ry',(x*14).toFixed(1)+'deg');book.style.setProperty('--rx',(-y*10).toFixed(1)+'deg');
-    });
-    hero.addEventListener('pointerleave',function(){book.style.setProperty('--ry','0deg');book.style.setProperty('--rx','0deg')});
+    /* cover interactive hover tilt + glare */
+    var book=document.getElementById('book');
+    if(book&&window.matchMedia('(hover:hover) and (pointer:fine)').matches&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      var raf=null;
+      book.addEventListener('pointerenter',function(){book.classList.add('tilting');book.style.setProperty('--cs','1.025')});
+      book.addEventListener('pointermove',function(e){
+        if(raf)return;
+        raf=requestAnimationFrame(function(){
+          raf=null;
+          var r=book.getBoundingClientRect();
+          var px=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));
+          var py=Math.min(1,Math.max(0,(e.clientY-r.top)/r.height));
+          book.style.setProperty('--ry',((px-.5)*16).toFixed(2)+'deg');
+          book.style.setProperty('--rx',((.5-py)*12).toFixed(2)+'deg');
+          book.style.setProperty('--mx',(px*100).toFixed(1)+'%');
+          book.style.setProperty('--my',(py*100).toFixed(1)+'%');
+        });
+      });
+      book.addEventListener('pointerleave',function(){
+        book.classList.remove('tilting');
+        book.style.setProperty('--ry','0deg');book.style.setProperty('--rx','0deg');book.style.setProperty('--cs','1');
+      });
     }
     /* scroll reveal (transform only, content stays visible) */
     if('IntersectionObserver' in window){
