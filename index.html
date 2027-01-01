@@ -919,7 +919,7 @@ details p{color:var(--muted);margin-top:10px}
   .ctas,.proof{justify-content:center}
 }
 </style>
-<style id="bee-cursor">@media(pointer:fine){body,body *{cursor:none!important}#beeCursor{position:fixed;left:0;top:0;width:34px;height:34px;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);will-change:transform}}</style><script>document.addEventListener('DOMContentLoaded',function(){if(!matchMedia('(pointer:fine)').matches)return;var b=document.createElement('div');b.id='beeCursor';b.innerHTML='<svg viewBox="0 0 34 34" width="100%" height="100%"><ellipse cx="12" cy="10" rx="8" ry="5" fill="#dff4ff"/><ellipse cx="23" cy="10" rx="8" ry="5" fill="#dff4ff"/><ellipse cx="17" cy="20" rx="10" ry="11" fill="#ffc928" stroke="#3a2a12" stroke-width="2"/><path d="M9 17h16M8 23h18" stroke="#3a2a12" stroke-width="4"/><circle cx="13" cy="14" r="1.6"/><circle cx="21" cy="14" r="1.6"/></svg>';document.body.appendChild(b);addEventListener('mousemove',function(e){var big=e.target.closest('a,button')?1.25:1;b.style.transform='translate3d('+(e.clientX-17)+'px,'+(e.clientY-17)+'px,0) scale('+big+')'},{passive:true})});</script></head><body>
+<style id="bee-cursor">@media(pointer:fine){body,body *{cursor:none!important}#beeCursor{position:fixed;left:0;top:0;width:34px;height:34px;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);will-change:transform}}</style><script>document.addEventListener('DOMContentLoaded',function(){if(!matchMedia('(pointer:fine)').matches)return;var b=document.createElement('div');b.id='beeCursor';b.innerHTML='<svg viewBox="0 0 34 34" width="100%" height="100%"><ellipse cx="12" cy="10" rx="8" ry="5" fill="#dff4ff"/><ellipse cx="23" cy="10" rx="8" ry="5" fill="#dff4ff"/><ellipse cx="17" cy="20" rx="10" ry="11" fill="#ffc928" stroke="#3a2a12" stroke-width="2"/><path d="M9 17h16M8 23h18" stroke="#3a2a12" stroke-width="4"/><circle cx="13" cy="14" r="1.6"/><circle cx="21" cy="14" r="1.6"/></svg>';document.body.appendChild(b);addEventListener('pointermove',function(e){b.style.transform='translate3d('+(e.clientX-17)+'px,'+(e.clientY-17)+'px,0)'},{passive:true})});</script></head><body>
 <a class="skip" href="#top">Skip to content</a>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1230,11 +1230,11 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
       put('fly bee',BEE,'--path:'+b[0]+';--dur:'+b[1]+'s;animation-delay:'+b[2]+'s');
     });
     var cols=['#6FA84A','#8CBF55','#E58A1F','#C9A227','#4E8B34'];
-    for(var i=0;i<6;i++){var dur=rnd(16,28);
+    for(var i=0;i<2;i++){var dur=rnd(16,28);
       put('leaf',LEAF.replace(/\{s\}/g,Math.round(rnd(16,28))).replace('{c}',cols[i%cols.length]),
         '--x:'+rnd(2,96).toFixed(1)+'vw;--drift:'+rnd(-14,14).toFixed(1)+'vw;--dur:'+dur.toFixed(1)+'s;--delay:-'+rnd(0,dur).toFixed(1)+'s;--sw:'+rnd(2.2,4).toFixed(1)+'s');
     }
-    for(var j=0;j<8;j++){
+    for(var j=0;j<2;j++){
       put('ff','','--x:'+rnd(2,96).toFixed(1)+'vw;--y:'+rnd(12,92).toFixed(1)+'vh;--dur:'+rnd(6,12).toFixed(1)+'s;--tw:'+rnd(2,5).toFixed(1)+'s;--delay:-'+rnd(0,8).toFixed(1)+'s');
     }
     /* cover interactive hover tilt + glare */
